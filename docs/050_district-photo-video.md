@@ -111,6 +111,12 @@ Flow に渡すプロンプト（英語。鼎のものを、この景色に合わ
 A fixed, locked-off camera view from a high vantage point looking across a parking lot of yellow road maintenance vehicles toward an expressway toll gate and a mountain range on a clear winter day. The scene starts as 16-bit pixel art and gradually transforms into a real photograph of the same place. The pixels soften and dissolve smoothly from the far mountains toward the parking lot in the foreground, as textures, light and shadows become realistic. Keep the composition, the toll gate, the buildings, the signs, the parked vehicles and the parking lines exactly in place. A few cars on the road drive slowly and naturally. No camera movement, no zoom, no new objects, no people appearing, no text changes. Calm, gentle transition, ending on the real photograph.
 ```
 
+- 1本目（`igara.mp4`、2026-12-06）は、左の道の赤い車と黒い車が止まり、実際にはない白い車が勝手に増えた（まさゆきさん）。鼎のプロンプトから引き継いだ「A few cars on the road drive slowly and naturally.」で車を動かそうとしたのが原因とみて、車をすべて止めたままにするプロンプトで作り直す：
+
+```
+A fixed, locked-off camera view from a high vantage point looking across a parking lot of yellow road maintenance vehicles toward an expressway toll gate and a mountain range on a clear winter day. The scene starts as 16-bit pixel art and gradually transforms into a real photograph of the same place. The pixels soften and dissolve smoothly from the far mountains toward the parking lot in the foreground, as textures, light and shadows become realistic. This is a still scene: every vehicle, including the black car and the red car on the road on the left, stays exactly where it is for the whole clip. No vehicle moves, appears or disappears. Keep the composition, the toll gate, the buildings, the signs, the parked vehicles and the parking lines exactly in place. No camera movement, no zoom, no new objects, no new cars, no people appearing, no text changes. Calm, gentle transition, ending on the real photograph.
+```
+
 ### やること
 
 - [ ] （まさゆきさん）Flow（Omni）で、最初の1枚＝`igara-ic-pixel-16x9.png`・最後の1枚＝`igara-ic-photo-16x9.png` で動画を作り、リポジトリ直下に置く（作るところを画面録画しておく。049 で使う）
