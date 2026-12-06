@@ -38,14 +38,14 @@ describe("飯田の風景を見る：一覧と前後の場所（052）", () => {
     expect(sections.map(({ spots }) => spots.map(({ place }) => place))).toEqual([
       ["飯沼神社", "リニアの高架"],
       ["アップルロード"],
-      ["飯田インター"],
+      ["飯田インター", "歩道橋からの風景"],
       ["飯田駅", "大宮神社", "ロータリー"],
     ]);
   });
 
   it("地区のタブはその地区だけを出す", () => {
     expect(gallerySections("chushin").map(({ district }) => district)).toEqual(["chushin"]);
-    expect(gallerySections("igara")).toEqual([{ district: "igara", spots: [spot("igara-ic")] }]);
+    expect(gallerySections("igara")).toEqual([{ district: "igara", spots: [spot("igara-ic"), spot("igara-bridge")] }]);
   });
 
   it("「すべて」では全地区を通して順に回り、端まで行ったら反対の端へ", () => {
@@ -60,6 +60,6 @@ describe("飯田の風景を見る：一覧と前後の場所（052）", () => {
   });
 
   it("場所がタブにないときは「すべて」で回る", () => {
-    expect(neighbourSpots("igara", spot("chushin-station"))).toEqual({ previous: spot("igara-ic"), next: spot("chushin-shrine") });
+    expect(neighbourSpots("igara", spot("chushin-station"))).toEqual({ previous: spot("igara-bridge"), next: spot("chushin-shrine") });
   });
 });

@@ -25,7 +25,7 @@ describe("SceneryGallery：写真一覧（052）", () => {
     const section = (name: string) => within(dialog).getByRole("region", { name });
     expect(within(section("上郷")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯沼神社", "リニアの高架"]);
     expect(within(section("鼎")).getAllByRole("button").map((button) => button.textContent)).toEqual(["アップルロード"]);
-    expect(within(section("伊賀良")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯田インター"]);
+    expect(within(section("伊賀良")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯田インター", "歩道橋からの風景"]);
     expect(within(section("中心市街地")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯田駅", "大宮神社", "ロータリー"]);
   });
 

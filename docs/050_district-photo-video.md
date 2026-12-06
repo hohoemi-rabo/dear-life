@@ -169,10 +169,18 @@ A fixed, locked-off camera view standing on a pedestrian bridge with a green wal
 
 ### 次のセッションでやること
 
-- [ ] （まさゆきさん）画面に出す場所の名前を決める（ファイル名の仮の呼び名は `igara-bridge`＝歩道橋）
-- [ ] （まさゆきさん）目印の位置（横17.8%・縦41.8%）を、撮った画面で確かめる（隣の「飯田インター」の目印 横13.2%・縦57.7% と重ならないか）
-- [ ] 動画を `public/video/igara-bridge.mp4` に移し、最初の1枚 `igara-bridge-poster.webp`（ドット絵の 16:9 を 1280×720 の WebP に）を作る
-- [ ] ギャラリーの元を `assets/illust/gallery/igara-bridge-pixel.png`（1445×813）・`igara-bridge-photo.jpg`（写真を 1440×810 の JPEG に。人やナンバーが読めない大きさ）に置き、`npm run illust`
-- [ ] `src/lib/illust/photo-spots.ts` に `igara-bridge` を足す（伊賀良は「飯田インター」と2か所。並びとテスト（`PhotoSpotLayer.test.tsx`・`SceneryGallery.test.tsx`・`gallery.test.ts`）の場所の一覧・前後の場所も直す）
-- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`s3.png`・`igara-bridge.mp4` を消す（どれもコミットしない）
-- [ ] `docs/SPEC.md` の 5.2（印の数・動画の本数）・`CLAUDE.md` を直す
+- [×] （まさゆきさん）画面に出す場所の名前を決める（ファイル名の仮の呼び名は `igara-bridge`＝歩道橋）（2026-12-06：「歩道橋からの風景」）
+- [×] （まさゆきさん）目印の位置（横17.8%・縦41.8%）を、撮った画面で確かめる（隣の「飯田インター」の目印 横13.2%・縦57.7% と重ならないか）
+- [×] 動画を `public/video/igara-bridge.mp4` に移し、最初の1枚 `igara-bridge-poster.webp`（ドット絵の 16:9 を 1280×720 の WebP に）を作る
+- [×] ギャラリーの元を `assets/illust/gallery/igara-bridge-pixel.png`（1445×813）・`igara-bridge-photo.jpg`（写真を 1440×810 の JPEG に。人やナンバーが読めない大きさ）に置き、`npm run illust`
+- [×] `src/lib/illust/photo-spots.ts` に `igara-bridge` を足す（伊賀良は「飯田インター」と2か所。並びとテスト（`PhotoSpotLayer.test.tsx`・`SceneryGallery.test.tsx`・`gallery.test.ts`）の場所の一覧・前後の場所も直す）
+
+### 組み込み（2026-12-06）
+
+- Flow に渡した 16:9 の2枚は手元になかったので、`s2.png`・`s1.jpg` から同じ切り方（上を 275/1088。写真は 777px）で作り直した。ドット絵は 1445×813 のまま、写真は 1440×810 の JPEG（位置情報・撮影情報なし）。最初の1枚はドット絵を 1280×720 の WebP に。動画は受け取ったまま（約5.5MB）
+- 1440×810 の写真では、ガソリンスタンドの給油機の前の人は小さく顔は分からない。車のナンバーは読めない
+- 場所の名前は「歩道橋からの風景」（飯田IC の前の歩道橋から見える伊賀良の風景。2026-12-06 まさゆきさん）。並びは伊賀良の「飯田インター」のあと。目印は s3.png の〇の真ん中（横17.8%・縦41.8%）。PC では飯田インターの目印と離れ、375px でも重ならない（撮った画面で確認）
+- 撮った画面：`~/dear-life-screenshots/2026-12-06-igara-bridge/`（PC と 375px の、えらぶ 01・動画の窓・写真一覧・見比べる。手元の確認用ブラウザは H.264 を流せないので、動画の窓は最初の1枚と「読み込めませんでした」の断りになる）
+- [×] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`s3.png`・`igara-bridge.mp4` を消す（どれもコミットしない）
+- [×] `docs/SPEC.md` の 5.2（印の数・動画の本数）・`CLAUDE.md` を直す（CLAUDE.md は書きかえる所がなかった）
+- 2026-12-06 まさゆきさんが名前・目印の位置・見た目を OK。公開し、リポジトリ直下の `s1.jpg`・`s2.png`・`s3.png` を消した（本物のスマホで動画が流れるかは、まさゆきさんが本番で確かめる）

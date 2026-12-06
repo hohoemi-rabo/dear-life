@@ -110,7 +110,7 @@ describe("PhotoSpotLayer：絵が写真に変わる動画（050）", () => {
   });
 
   it("4地区のどこにも動画の場所がある", () => {
-    expect(PHOTO_SPOTS.map((spot) => spot.id)).toEqual(["kamisato-ishidan", "kamisato-linear", "chushin-station", "chushin-shrine", "chushin-roundabout", "kanae-street", "igara-ic"]);
+    expect(PHOTO_SPOTS.map((spot) => spot.id)).toEqual(["kamisato-ishidan", "kamisato-linear", "chushin-station", "chushin-shrine", "chushin-roundabout", "kanae-street", "igara-ic", "igara-bridge"]);
     expect(new Set(PHOTO_SPOTS.map((spot) => spot.district))).toEqual(new Set(["kamisato", "kanae", "igara", "chushin"]));
   });
 
@@ -119,6 +119,13 @@ describe("PhotoSpotLayer：絵が写真に変わる動画（050）", () => {
     fireEvent.click(screen.getByRole("button", { name: "伊賀良の飯田インター：絵が本物の写真に変わる動画を見る" }));
     const dialog = screen.getByRole("dialog", { name: "伊賀良の飯田インター：絵が本物の写真に変わる動画" });
     expect(video(dialog)).toHaveAttribute("poster", "/video/igara-ic-poster.webp");
+  });
+
+  it("伊賀良の歩道橋を押すと、その動画の窓が開く", () => {
+    render(<PhotoSpotLayer />);
+    fireEvent.click(screen.getByRole("button", { name: "伊賀良の歩道橋からの風景：絵が本物の写真に変わる動画を見る" }));
+    const dialog = screen.getByRole("dialog", { name: "伊賀良の歩道橋からの風景：絵が本物の写真に変わる動画" });
+    expect(video(dialog)).toHaveAttribute("poster", "/video/igara-bridge-poster.webp");
   });
 
   it("AI でつないだ映像であることを書く", () => {

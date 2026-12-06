@@ -44,6 +44,9 @@ export const PHOTO_SPOTS: readonly PhotoSpot[] = [
   // 伊賀良の飯田IC の料金所。高いところから、手前の高速道路の作業車の駐車場ごと見下ろす。絵はまさゆきさんのドット絵、写真はまさゆきさんが撮った料金所（2026-12-06。名前と位置はまさゆきさんが OK）。
   // 写真は鼎と同じく、ギャラリーの大きさ（1440×810）にして入れた（作業車の会社名が読めないように）
   { id: "igara-ic", district: "igara", place: "飯田インター", x: 13.2, y: 57.7, media: media("igara-ic"), gallery: gallery("igara-ic", "jpg") },
+  // 伊賀良の、飯田IC の前の歩道橋からの風景。橋の上から、緑の通路の先の街と山、右のガソリンスタンドを見る。絵はまさゆきさんのドット絵、写真はまさゆきさんが撮った歩道橋（2026-12-06）。
+  // 動画は真ん中から丸く写真が広がる（場所ごとに変わり方を変える。2026-12-06 まさゆきさん）。写真はほかと同じく 1440×810 にして入れた
+  { id: "igara-bridge", district: "igara", place: "歩道橋からの風景", x: 17.8, y: 41.8, media: media("igara-bridge"), gallery: gallery("igara-bridge", "jpg") },
 ];
 
 // ギャラリーの画像（052）。public/illust/gallery/ に、ドット絵と写真を同じ大きさ（16:9）の WebP で置く。
