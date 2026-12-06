@@ -53,3 +53,33 @@ Google AI Challenge のデモ動画（049）で「Google の AI を活用して�
 - [ ] ふやす場所の絵と写真を用意し、Flow（Omni）で動画を作る（作るところを画面録画しておく。049 で使う）（まさゆきさん）
 - [ ] 動画を縮めるか（1本 約8.6MB。ffmpeg を入れれば音を抜いて縮められる）
 - [ ] 出典の欄・「データについて」に、動画を Flow で作ったことを書くか（まさゆきさん）
+
+## 鼎の動画（2026-12-06 受け取り。次のセッションで組み込む）
+
+まさゆきさんが鼎の写真とドット絵を用意し、Flow（Omni）で動画を作った。組み込みはセッションを変えて行う（2026-12-06 まさゆきさん）。
+
+### 材料
+
+| もの | 場所 | 中身 |
+|---|---|---|
+| 写真（元） | リポジトリ直下 `s1.jpg` | 4080×3072（4:3）。歩道橋から国道153号（りんごの里の農産物直売所・ケーズデンキのあたり）と山並みを見下ろす。EXIF あり・位置情報（GPS）なし。**コミットしない** |
+| ドット絵（元） | リポジトリ直下 `s2.png` | 1445×1088（4:3）。写真と同じ構図。ダウンロードの元の名前は `山並みを望む街道の16ビット風景.png`。**コミットしない** |
+| Flow に渡した2枚 | `C:\Users\mubun\Downloads\kanae-street-pixel-16x9.png`（1445×813）・`kanae-street-photo-16x9.png`（4080×2295） | 2枚とも上の空を同じ割合（元の高さの 230/1088）で落として 16:9 にした（下の道路と植え込みは残す）。写真は書き出しで EXIF を落とした |
+| 動画 | リポジトリ直下 `kanae.mp4` | 1280×720・8.04秒・H.264、音あり（画面では消す）、約5.9MB。最初＝ドット絵、最後＝写真 |
+
+Flow に渡したプロンプト（英語）：
+
+```
+A fixed, locked-off camera view from a pedestrian bridge looking down a wide suburban road toward a mountain range on a clear day. The scene starts as 16-bit pixel art and gradually transforms into a real photograph of the same place. The pixels soften and dissolve smoothly from the far mountains toward the road in the foreground, as textures, light and shadows become realistic. Keep the composition, the buildings, the signs, the road markings and the parked cars exactly in place. Cars on the road drive slowly and naturally. No camera movement, no zoom, no new objects, no people appearing, no text changes. Calm, gentle transition, ending on the real photograph.
+```
+
+### 次のセッションでやること
+
+- [ ] （まさゆきさん）画面に出す場所の名前を決める（今の仮の呼び名は「通り沿いの店」。カード・見出し・「〈場所〉をじっくり見る →」に出る）
+- [ ] （まさゆきさん）目印の位置（今は 横26.8%・縦61.3%）がこの場所で合っているか確かめる
+- [ ] 動画を `public/video/kanae-street.mp4` に移し、最初の1枚 `public/video/kanae-street-poster.webp`（ドット絵の 16:9 を 1280×720 の WebP に）を作る
+- [ ] ギャラリーの元の2枚を `assets/illust/gallery/kanae-street-pixel.png`・`kanae-street-photo.png`（Flow に渡した 16:9 の2枚）に置き、`npm run illust` で WebP を書く
+- [ ] `src/lib/illust/photo-spots.ts` の `kanae-street` に `media("kanae-street")`・`gallery("kanae-street", "png")` と決まった名前を入れる（テストの「準備中」の場所は伊賀良だけになる。052 のテストの「鼎は準備中です」も直す）
+- [ ] 写真に人や読めるナンバーが写っていないか見る（左の軽自動車のナンバー・歩道の人）。公開リポジトリに入るので、push の前に確かめる
+- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`kanae.mp4` を消す（どれもコミットしない）
+- [ ] `docs/SPEC.md` の 5.2・14.1、`CLAUDE.md` の 052 の「鼎・伊賀良は準備中」を直す
