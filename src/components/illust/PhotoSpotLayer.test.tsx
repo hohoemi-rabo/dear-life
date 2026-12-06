@@ -5,7 +5,7 @@ import { PhotoSpotLayer } from "./PhotoSpotLayer";
 
 const MARKER = "上郷の飯沼神社：絵が本物の写真に変わる動画を見る";
 const DIALOG = "上郷の飯沼神社：絵が本物の写真に変わる動画";
-const PREPARING = "鼎の通り沿いの店：絵が本物の写真に変わる動画（準備中）";
+const PREPARING = "伊賀良のインターとバス乗り場：絵が本物の写真に変わる動画（準備中）";
 
 let play: ReturnType<typeof vi.fn<() => Promise<void>>>;
 
@@ -110,10 +110,10 @@ describe("PhotoSpotLayer：絵が写真に変わる動画（050）", () => {
     expect(dialog).toHaveTextContent("動画を読み込めませんでした");
   });
 
-  it("上郷と中心市街地は動画、鼎と伊賀良は準備中にする", () => {
+  it("上郷・鼎・中心市街地は動画、伊賀良は準備中にする", () => {
     const districts = (playable: boolean) => [...new Set(PHOTO_SPOTS.filter((spot) => isPlayable(spot) === playable).map((spot) => spot.district))];
-    expect(PHOTO_SPOTS.filter(isPlayable).map((spot) => spot.id)).toEqual(["kamisato-ishidan", "kamisato-linear", "chushin-station", "chushin-shrine", "chushin-roundabout"]);
-    expect(districts(false)).toEqual(["kanae", "igara"]);
+    expect(PHOTO_SPOTS.filter(isPlayable).map((spot) => spot.id)).toEqual(["kamisato-ishidan", "kamisato-linear", "chushin-station", "chushin-shrine", "chushin-roundabout", "kanae-street"]);
+    expect(districts(false)).toEqual(["igara"]);
   });
 
   it("準備中の場所を押すと、窓は開かず「準備中です」を約2秒出して消す", async () => {

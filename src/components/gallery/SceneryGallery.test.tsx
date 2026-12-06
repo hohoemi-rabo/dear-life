@@ -18,12 +18,12 @@ function renderGallery(state: GalleryState) {
 }
 
 describe("SceneryGallery：写真一覧（052）", () => {
-  it("「すべて」では4地区を出し、写真のない鼎・伊賀良は「準備中です」", () => {
+  it("「すべて」では4地区を出し、写真のない伊賀良は「準備中です」", () => {
     const { dialog } = renderGallery({ tab: "all", spot: null });
     expect(within(dialog).getByRole("heading", { name: "飯田の風景を見る" })).toBeInTheDocument();
     const section = (name: string) => within(dialog).getByRole("region", { name });
     expect(within(section("上郷")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯沼神社", "リニアの高架"]);
-    expect(within(section("鼎")).getByText("準備中です")).toBeInTheDocument();
+    expect(within(section("鼎")).getAllByRole("button").map((button) => button.textContent)).toEqual(["アップルロード"]);
     expect(within(section("伊賀良")).getByText("準備中です")).toBeInTheDocument();
     expect(within(section("中心市街地")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯田駅", "大宮神社", "ロータリー"]);
   });
@@ -70,7 +70,7 @@ describe("SceneryGallery：見比べる（052）", () => {
     expect(within(dialog).getByRole("button", { name: "見比べる", pressed: true })).toBeInTheDocument();
     expect(within(dialog).getByRole("group", { name: "上郷の飯沼神社：左がドット絵、右が実際の写真" })).toBeInTheDocument();
     expect(within(dialog).getByRole("slider", { name: "ドット絵と写真の境目" })).toHaveAttribute("aria-valuenow", "50");
-    expect(within(dialog).getByText("写真：開発者が撮影（2026年11月）")).toBeInTheDocument();
+    expect(within(dialog).getByText("写真：開発者が撮影（2026年11月・12月）")).toBeInTheDocument();
     expect(within(dialog).getByText(/境目を左右に動かす/)).toBeInTheDocument();
   });
 
@@ -119,8 +119,8 @@ describe("SceneryGallery：見比べる（052）", () => {
 
   it("「すべて」では地区をまたいで回る", () => {
     const { dialog, onMove } = renderGallery({ tab: "all", spot: spot("kamisato-linear") });
-    fireEvent.click(within(dialog).getByRole("button", { name: "次の場所（中心市街地の飯田駅）" }));
-    expect(onMove).toHaveBeenCalledWith(spot("chushin-station"));
+    fireEvent.click(within(dialog).getByRole("button", { name: "次の場所（鼎のアップルロード）" }));
+    expect(onMove).toHaveBeenCalledWith(spot("kanae-street"));
   });
 
   it("「← 写真一覧へ」で一覧に戻る", () => {

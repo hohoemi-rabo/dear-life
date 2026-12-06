@@ -50,8 +50,9 @@ export const PHOTO_SPOTS: readonly PhotoSpot[] = [
   { id: "chushin-station", district: "chushin", place: "飯田駅", x: 57.8, y: 32.2, media: media("chushin-station"), gallery: gallery("chushin-station", "png") },
   { id: "chushin-shrine", district: "chushin", place: "大宮神社", x: 70.1, y: 33.2, media: media("chushin-shrine"), gallery: gallery("chushin-shrine", "png") },
   { id: "chushin-roundabout", district: "chushin", place: "ロータリー", x: 63.9, y: 42.7, media: media("chushin-roundabout"), gallery: gallery("chushin-roundabout", "jpg") },
-  // 鼎の通り沿いの店のあたり（準備中）
-  { id: "kanae-street", district: "kanae", place: "通り沿いの店", x: 26.8, y: 61.3, media: null, gallery: null },
+  // 鼎の国道153号（アップルロード）。歩道橋から通りと山並みを見下ろす。絵はまさゆきさんのドット絵、写真はまさゆきさんが撮った通り（2026-12-05）。
+  // 写真は公開リポジトリに入るので、ギャラリーの大きさ（1440×810）にして入れた（車のナンバーが読めないように）
+  { id: "kanae-street", district: "kanae", place: "アップルロード", x: 26.8, y: 61.3, media: media("kanae-street"), gallery: gallery("kanae-street", "jpg") },
   // 伊賀良の飯田IC の料金所とバス乗り場のあたり（準備中）
   { id: "igara-ic", district: "igara", place: "インターとバス乗り場", x: 13.2, y: 57.7, media: null, gallery: null },
 ];
@@ -62,8 +63,8 @@ export const GALLERY_DIR = "illust/gallery";
 export const GALLERY_SIZE = { width: 1440, height: 810 } as const;
 // 書き出す横幅。480 は一覧のカード、960・1440 は見比べる窓（スマホは真ん中を縦長に切り出すので、画面幅より広い版を使う）
 export const GALLERY_WIDTHS = [480, 960, 1440] as const;
-// 写真を撮った人と月（5枚とも。2026-11-24 まさゆきさん）。生成AIで描いたことは書かない
-export const GALLERY_PHOTO_CREDIT = "写真：開発者が撮影（2026年11月）";
+// 写真を撮った人と月（2026-11-24 まさゆきさん。鼎の1枚は 2026年12月）。生成AIで描いたことは書かない
+export const GALLERY_PHOTO_CREDIT = "写真：開発者が撮影（2026年11月・12月）";
 
 export type GalleryImageKind = keyof GallerySources;
 

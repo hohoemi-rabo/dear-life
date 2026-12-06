@@ -75,11 +75,18 @@ A fixed, locked-off camera view from a pedestrian bridge looking down a wide sub
 
 ### 次のセッションでやること
 
-- [ ] （まさゆきさん）画面に出す場所の名前を決める（今の仮の呼び名は「通り沿いの店」。カード・見出し・「〈場所〉をじっくり見る →」に出る）
-- [ ] （まさゆきさん）目印の位置（今は 横26.8%・縦61.3%）がこの場所で合っているか確かめる
-- [ ] 動画を `public/video/kanae-street.mp4` に移し、最初の1枚 `public/video/kanae-street-poster.webp`（ドット絵の 16:9 を 1280×720 の WebP に）を作る
-- [ ] ギャラリーの元の2枚を `assets/illust/gallery/kanae-street-pixel.png`・`kanae-street-photo.png`（Flow に渡した 16:9 の2枚）に置き、`npm run illust` で WebP を書く
-- [ ] `src/lib/illust/photo-spots.ts` の `kanae-street` に `media("kanae-street")`・`gallery("kanae-street", "png")` と決まった名前を入れる（テストの「準備中」の場所は伊賀良だけになる。052 のテストの「鼎は準備中です」も直す）
-- [ ] 写真に人や読めるナンバーが写っていないか見る（左の軽自動車のナンバー・歩道の人）。公開リポジトリに入るので、push の前に確かめる
-- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`kanae.mp4` を消す（どれもコミットしない）
-- [ ] `docs/SPEC.md` の 5.2・14.1、`CLAUDE.md` の 052 の「鼎・伊賀良は準備中」を直す
+- [×] （まさゆきさん）画面に出す場所の名前を決める（今の仮の呼び名は「通り沿いの店」。カード・見出し・「〈場所〉をじっくり見る →」に出る）
+- [×] （まさゆきさん）目印の位置（今は 横26.8%・縦61.3%）がこの場所で合っているか確かめる
+- [×] 動画を `public/video/kanae-street.mp4` に移し、最初の1枚 `public/video/kanae-street-poster.webp`（ドット絵の 16:9 を 1280×720 の WebP に）を作る
+- [×] ギャラリーの元の2枚を `assets/illust/gallery/kanae-street-pixel.png`・`kanae-street-photo.png`（Flow に渡した 16:9 の2枚）に置き、`npm run illust` で WebP を書く
+- [×] `src/lib/illust/photo-spots.ts` の `kanae-street` に `media("kanae-street")`・`gallery("kanae-street", "png")` と決まった名前を入れる（テストの「準備中」の場所は伊賀良だけになる。052 のテストの「鼎は準備中です」も直す）
+- [×] 写真に人や読めるナンバーが写っていないか見る（左の軽自動車のナンバー・歩道の人）。公開リポジトリに入るので、push の前に確かめる
+- [×] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`kanae.mp4` を消す（どれもコミットしない）
+- [×] `docs/SPEC.md` の 5.2・14.1、`CLAUDE.md` の 052 の「鼎・伊賀良は準備中」を直す
+
+### 組み込み（2026-12-06）
+
+- 動画 `public/video/kanae-street.mp4`（受け取ったまま 5.9MB）と最初の1枚 `kanae-street-poster.webp`（Flow に渡したドット絵を 1280×720 に）を置いた
+- ギャラリーの元：ドット絵は Flow に渡した 1445×813 のまま。写真は 4080×2295 の元だと黒い車のナンバーの数字が読めるので、ギャラリーの大きさ（1440×810）に縮めた JPEG で入れた（位置情報・撮影情報なし）。1440 では数字は読めない。黄色の軽自動車の運転席の人・駐車場の2人・左の店先の人は小さく、顔は分からない
+- 場所の名前は「アップルロード」（写真の看板にあるこの通りの愛称）。写真を撮った月がちがうので、ギャラリーの撮影者の欄を「写真：開発者が撮影（2026年11月・12月）」にした。名前・目印の位置（横26.8%・縦61.3%）・撮影者の書き方は 2026-12-06 まさゆきさんが OK
+- 動画のコマは、この環境では ffmpeg を使えず確かめられなかった（最後は写真の 1280×720 なので、ナンバーは読めない大きさ）

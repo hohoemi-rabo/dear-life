@@ -12,7 +12,7 @@ describe("飯田の風景を見る：URL（052）", () => {
     expect(readGallery(new URLSearchParams("g=chushin&gs=chushin-station"))).toEqual({ tab: "chushin", spot: spot("chushin-station") });
     expect(readGallery(new URLSearchParams("g=tokyo"))).toEqual({ tab: "all", spot: null });
     // 写真のない場所（準備中）は見比べられない
-    expect(readGallery(new URLSearchParams("g=all&gs=kanae-street"))).toEqual({ tab: "all", spot: null });
+    expect(readGallery(new URLSearchParams("g=all&gs=igara-ic"))).toEqual({ tab: "all", spot: null });
   });
 
   it("条件と質問のパラメータは残し、窓の状態だけを書きかえる", () => {
@@ -35,7 +35,7 @@ describe("飯田の風景を見る：一覧と前後の場所（052）", () => {
     expect(sections.map(({ district }) => district)).toEqual(["kamisato", "kanae", "igara", "chushin"]);
     expect(sections.map(({ spots }) => spots.map(({ place }) => place))).toEqual([
       ["飯沼神社", "リニアの高架"],
-      [],
+      ["アップルロード"],
       [],
       ["飯田駅", "大宮神社", "ロータリー"],
     ]);
@@ -43,11 +43,11 @@ describe("飯田の風景を見る：一覧と前後の場所（052）", () => {
 
   it("地区のタブはその地区だけを出す", () => {
     expect(gallerySections("chushin").map(({ district }) => district)).toEqual(["chushin"]);
-    expect(gallerySections("kanae")).toEqual([{ district: "kanae", spots: [] }]);
+    expect(gallerySections("igara")).toEqual([{ district: "igara", spots: [] }]);
   });
 
   it("「すべて」では全地区を通して順に回り、端まで行ったら反対の端へ", () => {
-    expect(neighbourSpots("all", spot("kamisato-linear"))).toEqual({ previous: spot("kamisato-ishidan"), next: spot("chushin-station") });
+    expect(neighbourSpots("all", spot("kamisato-linear"))).toEqual({ previous: spot("kamisato-ishidan"), next: spot("kanae-street") });
     expect(neighbourSpots("all", spot("chushin-roundabout")).next).toEqual(spot("kamisato-ishidan"));
     expect(neighbourSpots("all", spot("kamisato-ishidan")).previous).toEqual(spot("chushin-roundabout"));
   });
@@ -58,6 +58,6 @@ describe("飯田の風景を見る：一覧と前後の場所（052）", () => {
   });
 
   it("場所がタブにないときは「すべて」で回る", () => {
-    expect(neighbourSpots("kanae", spot("chushin-station"))).toEqual({ previous: spot("kamisato-linear"), next: spot("chushin-shrine") });
+    expect(neighbourSpots("igara", spot("chushin-station"))).toEqual({ previous: spot("kanae-street"), next: spot("chushin-shrine") });
   });
 });
