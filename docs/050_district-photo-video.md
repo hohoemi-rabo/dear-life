@@ -123,11 +123,11 @@ A fixed, locked-off camera view from a high vantage point looking across a parki
 ### やること
 
 - [×] （まさゆきさん）Flow（Omni）で、最初の1枚＝`igara-ic-pixel-16x9.png`・最後の1枚＝`igara-ic-photo-16x9.png` で動画を作り、リポジトリ直下に置く（作るところを画面録画しておく。049 で使う）
-- [ ] （まさゆきさん）画面に出す場所の名前を決める（今の仮の呼び名は「インターとバス乗り場」。写真にバス乗り場は写っていない）
-- [ ] （まさゆきさん）目印の位置（今は 横13.2%・縦57.7%）がこの場所で合っているか確かめる
+- [×] （まさゆきさん）画面に出す場所の名前を決める（今の仮の呼び名は「インターとバス乗り場」。写真にバス乗り場は写っていない）
+- [×] （まさゆきさん）目印の位置（今は 横13.2%・縦57.7%）がこの場所で合っているか確かめる
 - [×] 動画（リポジトリ直下の `IidaInterchange.mp4`）を `public/video/igara-ic.mp4` に移し、最初の1枚 `igara-ic-poster.webp`、ギャラリーの元 `assets/illust/gallery/igara-ic-pixel.png`・`igara-ic-photo.jpg`（1440×810）を置き、`npm run illust`
 - [×] `photo-spots.ts` の `igara-ic` に `media`・`gallery` と名前を入れる。準備中の場所がなくなるので、準備中の吹き出しのテスト（`PhotoSpotLayer.test.tsx`）と、一覧の「準備中です」のテスト（`SceneryGallery.test.tsx`・`gallery.test.ts`）をどうするか決める（準備中のしくみは残すか消すか）
-- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`IidaInterchange.mp4` を消す（どれもコミットしない）
+- [×] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`IidaInterchange.mp4` を消す（どれもコミットしない）
 - [×] `docs/SPEC.md` の 5.2・14.1、`CLAUDE.md` の 052 の「伊賀良は準備中」を直す
 
 ### 組み込み（2026-12-06）
@@ -137,4 +137,5 @@ A fixed, locked-off camera view from a high vantage point looking across a parki
 - 場所の名前は仮に「飯田インター」（写真に写っているのは料金所と作業車の駐車場で、バス乗り場は写っていないため）。目印の位置は前のまま（横13.2%・縦57.7%。絵の左の高速道路のインターのあたり）
 - 準備中の場所がなくなったので、準備中のしくみ（目印の「準備中です」の吹き出し・その動き・ギャラリーの一覧の「準備中です」）を消し、場所はかならず動画と見比べる画像を持つ形にした（使わないコードを残さない。見る人の画面は変わらない）。あとで場所を足すときは、動画と画像がそろってから足す
 - 撮った画面：`~/dear-life-screenshots/2026-12-06-igara-ic/`（PC と 375px の、えらぶ 01・動画の窓・写真一覧・見比べる）
+- 2026-12-06 まさゆきさんが、名前「飯田インター」・目印の位置・準備中のしくみを消すことの3つとも OK。公開し、リポジトリ直下の `s1.jpg`・`s2.png`・`IidaInterchange.mp4` を消した（本物のスマホで動画が流れるかは、まさゆきさんが本番で確かめる）
 
