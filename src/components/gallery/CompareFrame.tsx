@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { DISTRICT_NAMES } from "@/lib/conditions/labels";
-import { galleryImageSrc, galleryImageSrcSet, GALLERY_SIZE, GALLERY_WIDTHS, type GallerySpot } from "@/lib/illust/photo-spots";
+import { galleryImageSrc, galleryImageSrcSet, GALLERY_SIZE, GALLERY_WIDTHS, type PhotoSpot } from "@/lib/illust/photo-spots";
 
 export type CompareMode = "photo" | "pixel" | "compare";
 
@@ -15,7 +15,7 @@ const PAGE_STEP = 10;
 // 2枚は npm run illust で同じ大きさにそろえてあるので、切り出す範囲もそろう。2026-11-24 まさゆきさん）。
 // 境目はマウス（押したところへ動く・引っぱる）・指（左右に引っぱる。縦に動かすと窓がスクロールする）・キーボード（矢印など）で動かす。
 // 境目を変えたい場所を選び直したら真ん中に戻すため、親で key={spot.id} を付ける
-export function CompareFrame({ spot, mode }: { spot: GallerySpot; mode: CompareMode }) {
+export function CompareFrame({ spot, mode }: { spot: PhotoSpot; mode: CompareMode }) {
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const [position, setPosition] = useState(50);
@@ -118,7 +118,7 @@ function clamp(value: number): number {
 }
 
 // 2枚とも同じ枠いっぱいに置く。使わない1枚も消さずに隠しておき、「実際の写真／ドット絵／見比べる」を切りかえたときに待たせない
-function GalleryImage({ spot, kind, hidden, clip }: { spot: GallerySpot; kind: "pixel" | "photo"; hidden: boolean; clip?: string }) {
+function GalleryImage({ spot, kind, hidden, clip }: { spot: PhotoSpot; kind: "pixel" | "photo"; hidden: boolean; clip?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- 静的書き出しでは next/image で srcset を出せない（IllustPicture と同じ）
     <img

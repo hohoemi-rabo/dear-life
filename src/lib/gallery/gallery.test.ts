@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { GALLERY_SPOTS, gallerySections, galleryDepth, neighbourSpots, readGallery, writeGallery } from "./gallery";
+import { PHOTO_SPOTS } from "../illust/photo-spots";
+import { gallerySections, galleryDepth, neighbourSpots, readGallery, writeGallery } from "./gallery";
 
-const spot = (id: string) => GALLERY_SPOTS.find((item) => item.id === id)!;
+const spot = (id: string) => PHOTO_SPOTS.find((item) => item.id === id)!;
 
 describe("飯田の風景を見る：URL（052）", () => {
   it("タブがなければ閉じている", () => {
@@ -11,8 +12,9 @@ describe("飯田の風景を見る：URL（052）", () => {
   it("タブと場所を読む。知らないタブは「すべて」、知らない場所は一覧にする", () => {
     expect(readGallery(new URLSearchParams("g=chushin&gs=chushin-station"))).toEqual({ tab: "chushin", spot: spot("chushin-station") });
     expect(readGallery(new URLSearchParams("g=tokyo"))).toEqual({ tab: "all", spot: null });
-    // 写真のない場所（準備中）は見比べられない
-    expect(readGallery(new URLSearchParams("g=all&gs=igara-ic"))).toEqual({ tab: "all", spot: null });
+    expect(readGallery(new URLSearchParams("g=all&gs=igara-ic"))).toEqual({ tab: "all", spot: spot("igara-ic") });
+    // 知らない場所は一覧にする
+    expect(readGallery(new URLSearchParams("g=all&gs=tokyo-tower"))).toEqual({ tab: "all", spot: null });
   });
 
   it("条件と質問のパラメータは残し、窓の状態だけを書きかえる", () => {
@@ -30,20 +32,20 @@ describe("飯田の風景を見る：URL（052）", () => {
 });
 
 describe("飯田の風景を見る：一覧と前後の場所（052）", () => {
-  it("「すべて」は4地区を上郷・鼎・伊賀良・中心市街地の順に出し、写真のない地区は空にする（画面は準備中）", () => {
+  it("「すべて」は4地区を上郷・鼎・伊賀良・中心市街地の順に出し、4地区とも写真がある", () => {
     const sections = gallerySections("all");
     expect(sections.map(({ district }) => district)).toEqual(["kamisato", "kanae", "igara", "chushin"]);
     expect(sections.map(({ spots }) => spots.map(({ place }) => place))).toEqual([
       ["飯沼神社", "リニアの高架"],
       ["アップルロード"],
-      [],
+      ["飯田インター"],
       ["飯田駅", "大宮神社", "ロータリー"],
     ]);
   });
 
   it("地区のタブはその地区だけを出す", () => {
     expect(gallerySections("chushin").map(({ district }) => district)).toEqual(["chushin"]);
-    expect(gallerySections("igara")).toEqual([{ district: "igara", spots: [] }]);
+    expect(gallerySections("igara")).toEqual([{ district: "igara", spots: [spot("igara-ic")] }]);
   });
 
   it("「すべて」では全地区を通して順に回り、端まで行ったら反対の端へ", () => {
@@ -58,6 +60,6 @@ describe("飯田の風景を見る：一覧と前後の場所（052）", () => {
   });
 
   it("場所がタブにないときは「すべて」で回る", () => {
-    expect(neighbourSpots("igara", spot("chushin-station"))).toEqual({ previous: spot("kanae-street"), next: spot("chushin-shrine") });
+    expect(neighbourSpots("igara", spot("chushin-station"))).toEqual({ previous: spot("igara-ic"), next: spot("chushin-shrine") });
   });
 });

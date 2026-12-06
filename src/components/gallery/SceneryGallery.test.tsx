@@ -1,9 +1,10 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { GALLERY_SPOTS, type GalleryState } from "@/lib/gallery/gallery";
+import type { GalleryState } from "@/lib/gallery/gallery";
+import { PHOTO_SPOTS } from "@/lib/illust/photo-spots";
 import { SceneryGallery } from "./SceneryGallery";
 
-const spot = (id: string) => GALLERY_SPOTS.find((item) => item.id === id)!;
+const spot = (id: string) => PHOTO_SPOTS.find((item) => item.id === id)!;
 
 function renderGallery(state: GalleryState) {
   const handlers = {
@@ -18,13 +19,13 @@ function renderGallery(state: GalleryState) {
 }
 
 describe("SceneryGallery：写真一覧（052）", () => {
-  it("「すべて」では4地区を出し、写真のない伊賀良は「準備中です」", () => {
+  it("「すべて」では4地区の写真カードを出す", () => {
     const { dialog } = renderGallery({ tab: "all", spot: null });
     expect(within(dialog).getByRole("heading", { name: "飯田の風景を見る" })).toBeInTheDocument();
     const section = (name: string) => within(dialog).getByRole("region", { name });
     expect(within(section("上郷")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯沼神社", "リニアの高架"]);
     expect(within(section("鼎")).getAllByRole("button").map((button) => button.textContent)).toEqual(["アップルロード"]);
-    expect(within(section("伊賀良")).getByText("準備中です")).toBeInTheDocument();
+    expect(within(section("伊賀良")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯田インター"]);
     expect(within(section("中心市街地")).getAllByRole("button").map((button) => button.textContent)).toEqual(["飯田駅", "大宮神社", "ロータリー"]);
   });
 

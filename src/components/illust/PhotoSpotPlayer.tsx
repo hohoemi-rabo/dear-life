@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DISTRICT_NAMES } from "@/lib/conditions/labels";
-import { PHOTO_SPOT_TIMING, type PlayablePhotoSpot } from "@/lib/illust/photo-spots";
+import { PHOTO_SPOT_TIMING, type PhotoSpot } from "@/lib/illust/photo-spots";
 
 // 押した場所のドット絵がふわっと出て、それが本物の写真に変わっていく動画を流す窓（050）。
 // 流れ：押した目印から絵がふわっと広がる → 動画（音なし）を流す → 終わったらひと呼吸おいて自動で閉じる。
@@ -14,7 +14,7 @@ export function PhotoSpotPlayer({
   origin,
   onClose,
 }: {
-  spot: PlayablePhotoSpot;
+  spot: PhotoSpot;
   // 押した目印の画面上の位置。絵はここから広がる
   origin: { x: number; y: number };
   onClose: () => void;

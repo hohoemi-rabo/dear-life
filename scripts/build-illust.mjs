@@ -386,7 +386,6 @@ mkdirSync(galleryDir, { recursive: true });
 const galleryWritten = new Set();
 written.add("gallery");
 for (const spot of PHOTO_SPOTS) {
-  if (!spot.gallery) continue;
   for (const kind of ["pixel", "photo"]) {
     const source = sharp(join(sourceDir, "gallery", spot.gallery[kind])).rotate();
     for (const outWidth of GALLERY_WIDTHS) {

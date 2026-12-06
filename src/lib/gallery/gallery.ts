@@ -1,7 +1,7 @@
 // 飯田の風景を見る（052）：えらぶ 01 から開く、ドット絵と写真を見比べるギャラリーの決めごと。
 // 窓を開いた状態は URL に持つ（スマホの「戻る」で見比べる窓 → 写真一覧 → えらぶへ戻れるように）。画面の部品は src/components/gallery/
 import { DISTRICTS } from "../conditions/labels.ts";
-import { hasGallery, PHOTO_SPOTS, type GallerySpot } from "../illust/photo-spots.ts";
+import { PHOTO_SPOTS, type PhotoSpot } from "../illust/photo-spots.ts";
 import type { DistrictId } from "../town-district/resolve.ts";
 
 // パラメータ名。条件（d・a・k・o・h・c・p）と今の質問（q）とぶつけない。変えると共有された URL が読めなくなる
@@ -19,9 +19,7 @@ export const GALLERY_TABS: readonly { id: GalleryTab; label: string }[] = [
   ...DISTRICTS.map(({ id, name }) => ({ id, label: name })),
 ];
 
-export type GalleryState = { tab: GalleryTab; spot: GallerySpot | null };
-
-export const GALLERY_SPOTS: readonly GallerySpot[] = PHOTO_SPOTS.filter(hasGallery);
+export type GalleryState = { tab: GalleryTab; spot: PhotoSpot | null };
 
 type ReadableParams = { get(name: string): string | null };
 
@@ -31,7 +29,7 @@ export function readGallery(params: ReadableParams): GalleryState | null {
   if (tabValue === null) return null;
   const tab = GALLERY_TABS.find(({ id }) => id === tabValue)?.id ?? "all";
   const spotId = params.get(GALLERY_PARAMS.spot);
-  const spot = GALLERY_SPOTS.find(({ id }) => id === spotId) ?? null;
+  const spot = PHOTO_SPOTS.find(({ id }) => id === spotId) ?? null;
   return { tab, spot };
 }
 
@@ -53,17 +51,17 @@ export function galleryDepth(state: GalleryState | null): 0 | 1 | 2 {
   return state.spot ? 2 : 1;
 }
 
-// 写真一覧に出す地区のまとまり。「すべて」は4地区、地区のタブはその地区だけ。写真のない地区は spots が空（画面は「準備中です」）
-export function gallerySections(tab: GalleryTab): { district: DistrictId; spots: GallerySpot[] }[] {
+// 写真一覧に出す地区のまとまり。「すべて」は4地区、地区のタブはその地区だけ
+export function gallerySections(tab: GalleryTab): { district: DistrictId; spots: PhotoSpot[] }[] {
   return DISTRICTS.filter(({ id }) => tab === "all" || tab === id).map(({ id }) => ({
     district: id,
-    spots: GALLERY_SPOTS.filter((spot) => spot.district === id),
+    spots: PHOTO_SPOTS.filter((spot) => spot.district === id),
   }));
 }
 
 // 「前の場所／次の場所」は、選んでいるタブの中で順に回る（「すべて」なら全地区を通す。端まで行ったら反対の端へ）。
 // 場所がそのタブにないとき（URL を手で書いたときなど）は「すべて」で回る
-export function neighbourSpots(tab: GalleryTab, spot: GallerySpot): { previous: GallerySpot; next: GallerySpot } {
+export function neighbourSpots(tab: GalleryTab, spot: PhotoSpot): { previous: PhotoSpot; next: PhotoSpot } {
   const inTab = gallerySections(tab).flatMap(({ spots }) => spots);
   const ring = inTab.some(({ id }) => id === spot.id) ? inTab : gallerySections("all").flatMap(({ spots }) => spots);
   const index = ring.findIndex(({ id }) => id === spot.id);

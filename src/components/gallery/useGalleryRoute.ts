@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { galleryDepth, readGallery, writeGallery, type GalleryTab } from "@/lib/gallery/gallery";
-import type { GallerySpot } from "@/lib/illust/photo-spots";
+import type { PhotoSpot } from "@/lib/illust/photo-spots";
 
 // 飯田の風景を見る（052）の窓の状態を URL で持つ。useSearchParams を使うので <Suspense> の中で使う。
 // - 開く・一覧から場所を開くは履歴に足す（スマホの「戻る」で 見比べる → 写真一覧 → えらぶ と戻れる）
@@ -36,10 +36,10 @@ export function useGalleryRoute() {
   return {
     state,
     // 写真一覧を開く。spot を渡すと、その場所の見比べる窓をすぐ開く（「〈場所〉をじっくり見る →」）
-    open: (spot?: GallerySpot) => push({ tab: "all", spotId: spot?.id }),
+    open: (spot?: PhotoSpot) => push({ tab: "all", spotId: spot?.id }),
     setTab: (next: GalleryTab) => replace({ tab: next }),
-    openSpot: (spot: GallerySpot) => push({ tab, spotId: spot.id }),
-    move: (spot: GallerySpot) => replace({ tab, spotId: spot.id }),
+    openSpot: (spot: PhotoSpot) => push({ tab, spotId: spot.id }),
+    move: (spot: PhotoSpot) => replace({ tab, spotId: spot.id }),
     backToList: () => {
       if (pushed.current >= 2) {
         window.history.back();

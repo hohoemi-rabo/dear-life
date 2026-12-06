@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { CloseIconButton } from "@/components/ui/BottomSheet";
 import { DISTRICT_NAMES } from "@/lib/conditions/labels";
 import { GALLERY_TABS, gallerySections, neighbourSpots, type GalleryState, type GalleryTab } from "@/lib/gallery/gallery";
-import { galleryImageSrc, galleryImageSrcSet, GALLERY_PHOTO_CREDIT, GALLERY_SIZE, GALLERY_WIDTHS, type GallerySpot } from "@/lib/illust/photo-spots";
+import { galleryImageSrc, galleryImageSrcSet, GALLERY_PHOTO_CREDIT, GALLERY_SIZE, GALLERY_WIDTHS, type PhotoSpot } from "@/lib/illust/photo-spots";
 import { CompareFrame, type CompareMode } from "./CompareFrame";
 
 // 閉じる動き（tailwind の animate-gallery-out）の長さ。終わってから閉じる
@@ -31,10 +31,10 @@ export function SceneryGallery({
 }: {
   state: GalleryState;
   onTab: (tab: GalleryTab) => void;
-  onOpenSpot: (spot: GallerySpot) => void;
+  onOpenSpot: (spot: PhotoSpot) => void;
   onBackToList: () => void;
   // 前の場所・次の場所へ
-  onMove: (spot: GallerySpot) => void;
+  onMove: (spot: PhotoSpot) => void;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -116,7 +116,7 @@ function ListView({
   tab: GalleryTab;
   heading: RefObject<HTMLHeadingElement | null>;
   onTab: (tab: GalleryTab) => void;
-  onOpenSpot: (spot: GallerySpot) => void;
+  onOpenSpot: (spot: PhotoSpot) => void;
   onClose: () => void;
 }) {
   return (
@@ -155,17 +155,13 @@ function ListView({
             <h3 id={`gallery-district-${district}`} className="text-lg font-extrabold text-primary">
               {DISTRICT_NAMES[district]}
             </h3>
-            {spots.length === 0 ? (
-              <p className="rounded-card border border-dashed border-line px-4 py-6 text-center text-sm text-ink-muted">準備中です</p>
-            ) : (
-              <ul className="grid grid-cols-2 gap-2 sm:gap-3">
-                {spots.map((spot) => (
-                  <li key={spot.id}>
-                    <SpotCard spot={spot} onOpen={() => onOpenSpot(spot)} />
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul className="grid grid-cols-2 gap-2 sm:gap-3">
+              {spots.map((spot) => (
+                <li key={spot.id}>
+                  <SpotCard spot={spot} onOpen={() => onOpenSpot(spot)} />
+                </li>
+              ))}
+            </ul>
           </section>
         ))}
       </div>
@@ -174,7 +170,7 @@ function ListView({
 }
 
 // 写真カード（写真と場所の名前）。押すと見比べる画面へ
-function SpotCard({ spot, onOpen }: { spot: GallerySpot; onOpen: () => void }) {
+function SpotCard({ spot, onOpen }: { spot: PhotoSpot; onOpen: () => void }) {
   return (
     <button
       type="button"
@@ -209,13 +205,13 @@ function CompareView({
   onMove,
   onClose,
 }: {
-  spot: GallerySpot;
+  spot: PhotoSpot;
   tab: GalleryTab;
   mode: CompareMode;
   onMode: (mode: CompareMode) => void;
   heading: RefObject<HTMLHeadingElement | null>;
   onBackToList: () => void;
-  onMove: (spot: GallerySpot) => void;
+  onMove: (spot: PhotoSpot) => void;
   onClose: () => void;
 }) {
   const { previous, next } = neighbourSpots(tab, spot);
@@ -289,8 +285,8 @@ function MoveButton({
   children,
 }: {
   direction: "previous" | "next";
-  spot: GallerySpot;
-  onMove: (spot: GallerySpot) => void;
+  spot: PhotoSpot;
+  onMove: (spot: PhotoSpot) => void;
   children: ReactNode;
 }) {
   return (

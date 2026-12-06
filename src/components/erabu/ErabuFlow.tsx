@@ -30,7 +30,7 @@ import {
   type QuestionId,
 } from "@/lib/erabu/questions";
 import { erabuBaseFor } from "@/lib/illust/assets";
-import { hasGallery, type GallerySpot, type PlayablePhotoSpot } from "@/lib/illust/photo-spots";
+import type { PhotoSpot } from "@/lib/illust/photo-spots";
 import { familyMembers, hiddenChildren } from "@/lib/illust/family";
 import { KURASHI_PATH } from "@/lib/site";
 import type { DistrictId } from "@/lib/town-district/resolve";
@@ -63,10 +63,7 @@ export function ErabuFlow() {
 
   // 飯田の風景を見る（052）。地区の質問でだけ開ける。「〈場所〉をじっくり見る →」は、動画で最後に見た場所（見る前は出さない）
   const gallery = useGalleryRoute();
-  const [lastSpot, setLastSpot] = useState<GallerySpot | null>(null);
-  const rememberSpot = (spot: PlayablePhotoSpot) => {
-    if (hasGallery(spot)) setLastSpot(spot);
-  };
+  const [lastSpot, setLastSpot] = useState<PhotoSpot | null>(null);
 
   const questionHeading = (
     <div className={`flex flex-col items-center gap-1 text-center ${side ? "lg:items-start lg:text-left" : ""}`}>
@@ -153,7 +150,7 @@ export function ErabuFlow() {
   );
 
   const preview = (
-    <ErabuPreview question={current} conditions={conditions} onOpenGallery={() => gallery.open()} onPlaySpot={rememberSpot} />
+    <ErabuPreview question={current} conditions={conditions} onOpenGallery={() => gallery.open()} onPlaySpot={setLastSpot} />
   );
 
   if (side) {
@@ -277,7 +274,7 @@ function ErabuPreview({
   // 飯田の風景を見る（052）を開く。PC は絵の右上の白い札から
   onOpenGallery: () => void;
   // 絵が写真に変わる動画を開いた場所（050）
-  onPlaySpot: (spot: PlayablePhotoSpot) => void;
+  onPlaySpot: (spot: PhotoSpot) => void;
 }) {
   if (question === "district") {
     return (
