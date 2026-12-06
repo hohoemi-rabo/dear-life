@@ -146,3 +146,33 @@ A fixed, locked-off camera view from a high vantage point looking across a parki
 A fixed, locked-off camera view from a high vantage point looking across a parking lot of yellow road maintenance vehicles toward an expressway toll gate and a mountain range on a clear winter day. The video has four calm parts, like a camera lens going out of focus and coming back into focus. First, the 16-bit pixel art stays completely still and sharp for about two seconds. Then, over about two seconds, the whole image smoothly goes strongly out of focus, a heavy, soft blur where the pixels completely disappear and only soft shapes and colors remain. Then, over about two and a half seconds, the image slowly comes back into sharp focus, and as it sharpens it is now a real photograph of the same place with realistic textures, light and shadows. Finally, the sharp real photograph stays completely still for about one and a half seconds. The blur is the same over the whole image at once. No wipe, no dividing line, no flashes, no sparkles, no glow, no particles, no light effects, no color shift. Every vehicle stays completely still in exactly the same position during the whole video, including while the image is blurred: no vehicle moves, shifts, wobbles, appears or disappears. Keep the composition, the toll gate, the buildings, the signs, the parked vehicles and the parking lines exactly in place. No camera movement, no zoom, no new objects, no people appearing, no text changes. Calm, quiet and elegant, ending on the sharp real photograph.
 ```
 
+
+## 伊賀良の2か所目：歩道橋（2026-12-06 受け取り。次のセッションで組み込む）
+
+まさゆきさんが伊賀良の2か所目の写真とドット絵を用意し、Flow（Omni）で動画を作った。組み込みはセッションを変えて行う（2026-12-06 まさゆきさん）。動画の変わり方は場所ごとにちがってよい（「全部一緒じゃつまらない」2026-12-06 まさゆきさん）。
+
+### 材料
+
+| もの | 場所 | 中身 |
+|---|---|---|
+| 写真（元） | リポジトリ直下 `s1.jpg` | 4080×3072（4:3）。飯田IC 近くの歩道橋の上から、緑の通路の先の街と山、右のガソリンスタンドを見る。位置情報（GPS）なし。ガソリンスタンドに人が1人小さく写る。**コミットしない** |
+| ドット絵（元） | リポジトリ直下 `s2.png` | 1445×1088（4:3）。写真と同じ構図（山だけ少し大きい）。**コミットしない** |
+| 場所の印 | リポジトリ直下 `s3.png` | えらぶ 01 の全体の絵に、まさゆきさんが赤い〇を付けたもの。〇の真ん中は **横17.8%・縦41.8%**。**コミットしない** |
+| Flow に渡した2枚 | `C:\Users\mubun\Downloads\igara-bridge-pixel-16x9.png`（1445×813）・`igara-bridge-photo-16x9.jpg`（4080×2295） | ほかの場所と同じく、2枚とも上の空を元の高さの 275/1088 だけ落として 16:9 にした。撮影の情報は書き出しで落とした |
+| 動画 | リポジトリ直下 `igara-bridge.mp4`（Flow の名前から変えた） | 1280×720・8.04秒・H.264。最初＝ドット絵、最後＝写真（コマで確かめた）。2秒ごろまでドット絵、4.5〜6秒ごろに画面の真ん中から丸く写真が広がり、そのあと写真。円の縁がうっすら見える。白いワゴンなど車は止まったまま |
+
+Flow に渡したプロンプト（真ん中から広がる。まさゆきさんの希望）：
+
+```
+A fixed, locked-off camera view standing on a pedestrian bridge with a green walkway and long metal handrails, looking straight along the bridge toward a town and green mountains, with a gas station on the right, on a clear day. The video has three calm parts. First, the 16-bit pixel art stays completely still for about two seconds. Then, over about four and a half seconds, the pixel art turns into a real photograph of the same place, starting from a small area at the center of the frame, where the far end of the walkway meets the town, and spreading outward smoothly and evenly in a soft, growing circle in all directions, until it reaches the corners and edges of the frame: the town and the bridge first, then the gas station, the mountains, the sky, and finally the walkway and handrails in the foreground. The edge of the circle is very soft and blurred, with no visible line. Finally, the real photograph stays completely still for about one and a half seconds. No light streaks, no glowing ring, no glowing lines, no flashes, no sparkles, no particles, no light effects. Every vehicle stays completely still in exactly the same position during the whole video: no vehicle moves, shifts, wobbles, appears or disappears. Any people stay completely still. The traffic light does not change. Keep the composition, the bridge, the handrails, the street lamp, the buildings, the gas station and the signs exactly in place. No camera movement, no zoom, no new objects, no new people, no text changes. Calm, gentle and quiet, ending on the real photograph.
+```
+
+### 次のセッションでやること
+
+- [ ] （まさゆきさん）画面に出す場所の名前を決める（ファイル名の仮の呼び名は `igara-bridge`＝歩道橋）
+- [ ] （まさゆきさん）目印の位置（横17.8%・縦41.8%）を、撮った画面で確かめる（隣の「飯田インター」の目印 横13.2%・縦57.7% と重ならないか）
+- [ ] 動画を `public/video/igara-bridge.mp4` に移し、最初の1枚 `igara-bridge-poster.webp`（ドット絵の 16:9 を 1280×720 の WebP に）を作る
+- [ ] ギャラリーの元を `assets/illust/gallery/igara-bridge-pixel.png`（1445×813）・`igara-bridge-photo.jpg`（写真を 1440×810 の JPEG に。人やナンバーが読めない大きさ）に置き、`npm run illust`
+- [ ] `src/lib/illust/photo-spots.ts` に `igara-bridge` を足す（伊賀良は「飯田インター」と2か所。並びとテスト（`PhotoSpotLayer.test.tsx`・`SceneryGallery.test.tsx`・`gallery.test.ts`）の場所の一覧・前後の場所も直す）
+- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`s3.png`・`igara-bridge.mp4` を消す（どれもコミットしない）
+- [ ] `docs/SPEC.md` の 5.2（印の数・動画の本数）・`CLAUDE.md` を直す
