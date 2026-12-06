@@ -117,13 +117,16 @@ A fixed, locked-off camera view from a high vantage point looking across a parki
 A fixed, locked-off camera view from a high vantage point looking across a parking lot of yellow road maintenance vehicles toward an expressway toll gate and a mountain range on a clear winter day. The scene starts as 16-bit pixel art and gradually transforms into a real photograph of the same place. The pixels soften and dissolve smoothly from the far mountains toward the parking lot in the foreground, as textures, light and shadows become realistic. Only two vehicles move: the black car and the red car on the road on the left drive slowly and naturally along that road. Every other vehicle stays parked exactly where it is. No other vehicle appears, and no vehicle disappears. Keep the composition, the toll gate, the buildings, the signs, the parked vehicles and the parking lines exactly in place. No camera movement, no zoom, no new objects, no new cars, no people appearing, no text changes. Calm, gentle transition, ending on the real photograph.
 ```
 
+- 2本目は「動くのは赤と黒の2台だけ」と書いたら、2台とも止まった。最初と最後の1枚で2台が同じ位置にいるので、動かすと元の位置へ戻す必要があり、Flow は止めるか別の車を足すかになったとみている（アップルロードは奥へ伸びる広い道なので、車が流れても不自然に見えなかったと推測）。3つ目の案として「2台が少しだけ前へ進む・ほかの車は足さない」プロンプトを出した
+- 2026-12-06 まさゆきさんがリポジトリ直下に `IidaInterchange.mp4`（約6.0MB）を置き、「これでいい」と決めた（どのプロンプトで作ったかは聞いていない。動画の中身は ffmpeg が使えず Claude は見ていない）。**組み込みは次のセッションで行う**（2026-12-06 まさゆきさん）
+
 ### やること
 
-- [ ] （まさゆきさん）Flow（Omni）で、最初の1枚＝`igara-ic-pixel-16x9.png`・最後の1枚＝`igara-ic-photo-16x9.png` で動画を作り、リポジトリ直下に置く（作るところを画面録画しておく。049 で使う）
+- [×] （まさゆきさん）Flow（Omni）で、最初の1枚＝`igara-ic-pixel-16x9.png`・最後の1枚＝`igara-ic-photo-16x9.png` で動画を作り、リポジトリ直下に置く（作るところを画面録画しておく。049 で使う）
 - [ ] （まさゆきさん）画面に出す場所の名前を決める（今の仮の呼び名は「インターとバス乗り場」。写真にバス乗り場は写っていない）
 - [ ] （まさゆきさん）目印の位置（今は 横13.2%・縦57.7%）がこの場所で合っているか確かめる
-- [ ] 動画を `public/video/igara-ic.mp4`、最初の1枚 `igara-ic-poster.webp`、ギャラリーの元 `assets/illust/gallery/igara-ic-pixel.png`・`igara-ic-photo.jpg`（1440×810）を置き、`npm run illust`
+- [ ] 動画（リポジトリ直下の `IidaInterchange.mp4`）を `public/video/igara-ic.mp4` に移し、最初の1枚 `igara-ic-poster.webp`、ギャラリーの元 `assets/illust/gallery/igara-ic-pixel.png`・`igara-ic-photo.jpg`（1440×810）を置き、`npm run illust`
 - [ ] `photo-spots.ts` の `igara-ic` に `media`・`gallery` と名前を入れる。準備中の場所がなくなるので、準備中の吹き出しのテスト（`PhotoSpotLayer.test.tsx`）と、一覧の「準備中です」のテスト（`SceneryGallery.test.tsx`・`gallery.test.ts`）をどうするか決める（準備中のしくみは残すか消すか）
-- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・動画を消す
+- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・`IidaInterchange.mp4` を消す（どれもコミットしない）
 - [ ] `docs/SPEC.md` の 5.2・14.1、`CLAUDE.md` の 052 の「伊賀良は準備中」を直す
 
