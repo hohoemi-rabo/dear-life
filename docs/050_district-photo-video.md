@@ -90,3 +90,34 @@ A fixed, locked-off camera view from a pedestrian bridge looking down a wide sub
 - ギャラリーの元：ドット絵は Flow に渡した 1445×813 のまま。写真は 4080×2295 の元だと黒い車のナンバーの数字が読めるので、ギャラリーの大きさ（1440×810）に縮めた JPEG で入れた（位置情報・撮影情報なし）。1440 では数字は読めない。黄色の軽自動車の運転席の人・駐車場の2人・左の店先の人は小さく、顔は分からない
 - 場所の名前は「アップルロード」（写真の看板にあるこの通りの愛称）。写真を撮った月がちがうので、ギャラリーの撮影者の欄を「写真：開発者が撮影（2026年11月・12月）」にした。名前・目印の位置（横26.8%・縦61.3%）・撮影者の書き方は 2026-12-06 まさゆきさんが OK
 - 動画のコマは、この環境では ffmpeg を使えず確かめられなかった（最後は写真の 1280×720 なので、ナンバーは読めない大きさ）
+
+## 伊賀良の動画（2026-12-06 受け取り）
+
+まさゆきさんが伊賀良の飯田インターの写真とドット絵を用意した。Flow（Omni）で動画を作るところから。
+
+### 材料
+
+| もの | 場所 | 中身 |
+|---|---|---|
+| 写真（元） | リポジトリ直下 `s1.jpg` | 4080×3072（4:3）。飯田IC の料金所と、手前の維持作業車の駐車場を見下ろす。EXIF あり・位置情報（GPS）なし。**コミットしない** |
+| ドット絵（元） | リポジトリ直下 `s2.png` | 1445×1088（4:3）。写真と同じ構図。元の名前は `飯田料金所の冬景色.png`。**コミットしない** |
+| Flow に渡す2枚 | `C:\Users\mubun\Downloads\igara-ic-pixel-16x9.png`（1445×813）・`igara-ic-photo-16x9.png`（4080×2295） | 鼎と同じく、2枚とも上の空を同じ割合（元の高さの 275/1088）で落として 16:9 にした（下の駐車場は全部残す）。EXIF は書き出しで落とした |
+
+- 写真に人は写っていない。車のナンバーは元の大きさでも読めない。作業車の横の会社名は、元の大きさなら読めるが 1440 幅では読めない。料金所の看板の会社のマークは、写真にも絵にも小さく写っている（景色の一部で、サイトの名前やロゴには使わない）
+
+Flow に渡すプロンプト（英語。鼎のものを、この景色に合わせて書きかえた）：
+
+```
+A fixed, locked-off camera view from a high vantage point looking across a parking lot of yellow road maintenance vehicles toward an expressway toll gate and a mountain range on a clear winter day. The scene starts as 16-bit pixel art and gradually transforms into a real photograph of the same place. The pixels soften and dissolve smoothly from the far mountains toward the parking lot in the foreground, as textures, light and shadows become realistic. Keep the composition, the toll gate, the buildings, the signs, the parked vehicles and the parking lines exactly in place. A few cars on the road drive slowly and naturally. No camera movement, no zoom, no new objects, no people appearing, no text changes. Calm, gentle transition, ending on the real photograph.
+```
+
+### やること
+
+- [ ] （まさゆきさん）Flow（Omni）で、最初の1枚＝`igara-ic-pixel-16x9.png`・最後の1枚＝`igara-ic-photo-16x9.png` で動画を作り、リポジトリ直下に置く（作るところを画面録画しておく。049 で使う）
+- [ ] （まさゆきさん）画面に出す場所の名前を決める（今の仮の呼び名は「インターとバス乗り場」。写真にバス乗り場は写っていない）
+- [ ] （まさゆきさん）目印の位置（今は 横13.2%・縦57.7%）がこの場所で合っているか確かめる
+- [ ] 動画を `public/video/igara-ic.mp4`、最初の1枚 `igara-ic-poster.webp`、ギャラリーの元 `assets/illust/gallery/igara-ic-pixel.png`・`igara-ic-photo.jpg`（1440×810）を置き、`npm run illust`
+- [ ] `photo-spots.ts` の `igara-ic` に `media`・`gallery` と名前を入れる。準備中の場所がなくなるので、準備中の吹き出しのテスト（`PhotoSpotLayer.test.tsx`）と、一覧の「準備中です」のテスト（`SceneryGallery.test.tsx`・`gallery.test.ts`）をどうするか決める（準備中のしくみは残すか消すか）
+- [ ] PC と 375px で撮って見せ、まさゆきさんの確認のあと公開する。終わったらリポジトリ直下の `s1.jpg`・`s2.png`・動画を消す
+- [ ] `docs/SPEC.md` の 5.2・14.1、`CLAUDE.md` の 052 の「伊賀良は準備中」を直す
+
