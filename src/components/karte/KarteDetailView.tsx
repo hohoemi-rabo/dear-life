@@ -198,7 +198,7 @@ function DetailBody({
   const district = data.districts[conditions.district];
   const noCar = hasNoCar(conditions);
   const iida = findIida(data);
-  const tabs = card === "housing" ? [] : detailTabs(card, { district, noCar, iida });
+  const tabs = card === "housing" ? [] : detailTabs(card, { district, noCar, iida, sources: data.sources });
   const [otherTab, setOtherTab] = useDetailTab(tabs);
   const shitamiItem = shitamiItemForCard(card, conditions);
   const memoHref = shitamiMemoHref(conditions, searchParams.get(SEASON_PARAM));

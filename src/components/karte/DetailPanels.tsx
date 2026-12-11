@@ -11,12 +11,14 @@ import type {
   DistrictData,
   Facility,
   Outing,
+  SourceInfo,
   StationTrips,
   SupportProgram,
 } from "@/lib/data/screen-data";
 import { formatServiceTime } from "@/lib/format";
 import type { PropId } from "@/lib/illust/assets";
 import { districtSchoolZones } from "@/lib/karte/school-zones";
+import { schoolWalkSourceStates } from "@/lib/school-walk/sources";
 import { DISASTER_TAB_HAZARDS, disasterTabHazards } from "@/lib/karte/evacuation";
 import { groupBySubkind, HAZARD_LABELS } from "@/lib/karte/facilities";
 import { ERRAND_STATIONS } from "@/lib/karte/errands";
@@ -31,6 +33,7 @@ import { PublicFacilityFinder, PublicFacilityPrintList } from "./PublicFacilityF
 import { PopulationFigures } from "./PopulationFigures";
 import { SupportFinder, SupportPrintList } from "./SupportFinder";
 import { FacilityMapLink, SchoolZonePanel } from "./SchoolZones";
+import { SchoolWalkPanel } from "./SchoolWalk";
 import { RainWindCard, rainWindStates } from "./RainWindCard";
 
 // 住まい以外の6つの詳細のカード（028。住まいの見本 karte-detail-housing.png と同じ形）。
@@ -46,7 +49,12 @@ export type DetailTab = DetailTabItem & {
 // 交通は、車0台なら冬のおでかけを最初に開く
 export function detailTabs(
   card: OtherCard,
-  { district, noCar, iida = null }: { district: DistrictData; noCar: boolean; iida?: CompareCity | null },
+  {
+    district,
+    noCar,
+    iida = null,
+    sources = [],
+  }: { district: DistrictData; noCar: boolean; iida?: CompareCity | null; sources?: readonly SourceInfo[] },
 ): DetailTab[] {
   switch (card) {
     case "childcare":
@@ -56,8 +64,8 @@ export function detailTabs(
           label: "通う学校（学区）",
           icon: "icon-school",
           prop: "childcare-tab-zone",
-          // 通う学校は市の通学区域の規則の別表から出す（039）
-          states: [district.schoolZones],
+          // 通う学校は市の通学区域の規則の別表から出す（039）。その下の歩く時間（053）の出典も一緒に出す
+          states: [district.schoolZones, ...schoolWalkSourceStates(sources)],
         },
         // 「地区の学校」：学区の学校の数と、地区にある学校（高校なども入る）の数を取り違えないように（039）
         { id: "schools", label: "地区の学校", icon: "icon-school", prop: "childcare-tab-schools", states: [district.schools] },
@@ -334,7 +342,14 @@ function childcareContent(tabId: string, district: DistrictData): PanelContent {
         picture: "detail-school",
         title: null,
         figure: null,
-        head: <SchoolZonePanel state={districtSchoolZones(district)} districtName={DISTRICT_NAMES[district.id]} />,
+        head: (
+          <>
+            <SchoolZonePanel state={districtSchoolZones(district)} districtName={DISTRICT_NAMES[district.id]} />
+            {/* 小学校まで歩いて何分？（053）。学区の注意書きの下に線で区切って足す */}
+            <hr className="border-line" />
+            <SchoolWalkPanel district={district.id} districtName={DISTRICT_NAMES[district.id]} />
+          </>
+        ),
       };
   }
 }

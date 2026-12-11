@@ -124,7 +124,7 @@ function CardPrint({ card, conditions }: { card: KarteCard; conditions: Chosen }
   } else {
     const noCar = hasNoCar(conditions);
     const iida = findIida(data);
-    const tabs = printTabs(card, detailTabs(card, { district, noCar, iida }));
+    const tabs = printTabs(card, detailTabs(card, { district, noCar, iida, sources: data.sources }));
     panels = tabs.map((tab) => (
       <PrintBlock key={tab.id} breakable className="space-y-3">
         {tabs.length > 1 && <h3 className="break-after-avoid font-bold">{tab.label}</h3>}
