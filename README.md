@@ -2,7 +2,7 @@
 
 飯田市への移住を考える家族のための、登録のいらない Web サービスです。上郷・鼎・伊賀良・中心市街地の4地区について、選んだ家族の条件で「季節ごとの暮らし」と「実データのカルテ」を見られます。
 
-- 公開アドレス：<https://dear-life.rabo-hohoemi.workers.dev>
+- 公開アドレス：<https://dearlife-iida.com>（前からの <https://dear-life.rabo-hohoemi.workers.dev> でも同じものを見られます）
 - 個人が公開データをもとに作成したものです。国や飯田市のサービスではありません
 - 仕様の一次情報は [`REQUIREMENTS.md`](REQUIREMENTS.md)（要件定義書）です。作業はチケット [`docs/000_index.md`](docs/000_index.md) に沿って進めます
 
@@ -58,6 +58,6 @@ npm run dev                  # http://localhost:3000
 
 ## 出典
 
-すべてのデータの出典・対象時点・確認日は、サイトの「[データについて](https://dear-life.rabo-hohoemi.workers.dev/about-data)」に載せています。
+すべてのデータの出典・対象時点・確認日は、サイトの「[データについて](https://dearlife-iida.com/about-data)」に載せています。
 
 このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません

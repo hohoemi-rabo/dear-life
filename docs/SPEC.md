@@ -4,7 +4,7 @@
 
 - 要件（こうしたい）の正は `REQUIREMENTS.md`（要件定義書 v2.0）。この文書は「いま、どうなっているか」を書く。両者が違うときは、コードがこの文書の正
 - 細かい決定の経緯は各チケット（`docs/0xx_*.md`）にある。この文書ではチケット番号を（028）のように添える
-- 公開アドレス：`https://dear-life.rabo-hohoemi.workers.dev`（独自ドメインは使わない。025 で決定）
+- 公開アドレス：`https://dearlife-iida.com`（054。前からの `https://dear-life.rabo-hohoemi.workers.dev` も使える）
 - 画面の写真は `docs/spec-screens/`（PC・幅1440px、2026-11-25 に本番で撮影）
 
 ---
