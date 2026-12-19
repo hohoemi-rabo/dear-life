@@ -9,6 +9,10 @@
   "name": "dear-life",
   "main": "workers/site/src/index.ts",
   "compatibility_date": "2026-10-01",
+  // 正式なアドレス（054）。DNS の記録と証明書は Cloudflare が自動で作る
+  "routes": [{ "pattern": "dearlife-iida.com", "custom_domain": true }],
+  // 前からのアドレス（dear-life.rabo-hohoemi.workers.dev）も使い続ける。routes を書くと既定で止まるので、明記する
+  "workers_dev": true,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
