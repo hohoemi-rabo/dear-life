@@ -1,0 +1,156 @@
+/* トップを開いたときの言葉の演出（056）。全部で約5秒。
+   何もない画面 → 1行目が1文字ずつ → 2・3行目 → ひと呼吸 → 言葉がさっと消える → おおいが消えてトップが現れる */
+.cover {
+  --words-out: 4200ms;
+  --reveal: 4400ms;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cover[data-opening] {
+  display: grid;
+  place-items: center;
+}
+
+.cover[data-system-font] {
+  font-family: system-ui, sans-serif;
+}
+
+.words {
+  padding-bottom: 4vh;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* どの行も、最後の文字の右に付く字間の分だけ、真ん中へ戻す */
+.lead,
+.line {
+  margin-right: -0.06em;
+}
+
+.lead {
+  font-size: clamp(1.75rem, 8.8vw, 4.25rem);
+  line-height: 1.4;
+}
+
+.body {
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+  font-size: clamp(0.9375rem, 4.3vw, 1.5rem);
+  line-height: 2;
+}
+
+.char {
+  display: inline-block;
+}
+
+.char,
+.line {
+  opacity: 0;
+}
+
+.cover:is([data-opening="play"], [data-opening="reveal"], [data-opening="skip"]) .char {
+  animation: char-in 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(300ms + var(--index) * 110ms) both;
+}
+
+.cover:is([data-opening="play"], [data-opening="reveal"], [data-opening="skip"]) .line {
+  animation: line-in 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(1900ms + var(--index) * 450ms) both;
+}
+
+.cover:is([data-opening="play"], [data-opening="reveal"]) .words {
+  animation: words-out 320ms ease-in var(--words-out) both;
+}
+
+.cover:is([data-opening="play"], [data-opening="reveal"]) {
+  animation: cover-out 750ms ease-out var(--reveal) both;
+}
+
+.cover:is([data-opening="play"], [data-opening="reveal"]) ~ * {
+  animation: page-in 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal) both;
+}
+
+/* 消え始めたら、後ろのトップをすぐ押せるようにする */
+.cover[data-opening="reveal"] {
+  pointer-events: none;
+}
+
+.cover[data-opening="skip"] {
+  animation: cover-skip 220ms ease-out both;
+}
+
+@keyframes char-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes words-out {
+  from {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    filter: blur(8px);
+  }
+}
+
+@keyframes cover-out {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* 同じ動きの名前にすると play から続きになってしまうので、別の名前にする */
+@keyframes cover-skip {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes page-in {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
