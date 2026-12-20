@@ -41,7 +41,7 @@ const coverEnds = (cover: HTMLElement) => fireEvent.animationEnd(cover);
 describe("トップを開いたときの言葉", () => {
   it("開いたときに出て、終わるとおおいが外れる", async () => {
     const cover = await openTop();
-    expect(cover).toHaveTextContent("いつか飯田に・・・そう思ったことがある人にもはじめて飯田を知る人にも");
+    expect(cover).toHaveTextContent("いつか飯田に…そう思ったことがある人にもはじめて飯田を知る人にも");
     expect(cover).toHaveAttribute("data-opening", "play");
     coverStarts(cover);
     expect(cover).toHaveAttribute("data-opening", "reveal");

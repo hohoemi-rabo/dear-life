@@ -1,8 +1,8 @@
 /* トップを開いたときの言葉の演出（056）。全部で約5秒。
    何もない画面 → 1行目が1文字ずつ → 2・3行目 → ひと呼吸 → 言葉がさっと消える → おおいが消えてトップが現れる */
 .cover {
-  --words-out: 4200ms;
-  --reveal: 4400ms;
+  --words-out: 4000ms;
+  --reveal: 4200ms;
   display: none;
   position: fixed;
   inset: 0;
@@ -36,7 +36,7 @@
 }
 
 .lead {
-  font-size: clamp(1.75rem, 8.8vw, 4.25rem);
+  font-size: clamp(1.75rem, 9.5vw, 4.25rem);
   line-height: 1.4;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .cover:is([data-opening="play"], [data-opening="reveal"], [data-opening="skip"]) .line {
-  animation: line-in 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(1900ms + var(--index) * 450ms) both;
+  animation: line-in 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(1700ms + var(--index) * 450ms) both;
 }
 
 .cover:is([data-opening="play"], [data-opening="reveal"]) .words {

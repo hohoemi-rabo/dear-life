@@ -9,7 +9,7 @@ export const OPENING_FONT_WAIT_MS = 1500;
 
 // 「、」「。」は付けない（2026-12-20 まさゆきさん）
 export const OPENING_WORDS = {
-  lead: "いつか飯田に・・・",
+  lead: "いつか飯田に…",
   body: ["そう思ったことがある人にも", "はじめて飯田を知る人にも"],
 } as const;
 
