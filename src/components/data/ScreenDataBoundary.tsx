@@ -17,8 +17,11 @@ function isLoadError(error: unknown): boolean {
   return error instanceof ScreenDataError || error instanceof ScreenDataFormatError;
 }
 
-type ErrorBoundaryProps = { children: ReactNode; clearCache: () => void };
+type ErrorBoundaryProps = { children: ReactNode; clearCache: () => void; errorFallback?: ReactNode };
 type ErrorBoundaryState = { error: unknown };
+
+// 失敗を出している枠。同じデータを読む枠が1つの画面にいくつもあるので、1か所で「もう一度読み込む」を押したら全部をやり直す（059）
+const failedBoundaries = new Set<LoadErrorBoundary>();
 
 // データの読み込みの失敗だけを受け止める。ほかのエラー（画面の不具合）はそのまま上（error.tsx）に渡す
 class LoadErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -28,16 +31,30 @@ class LoadErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState
     return { error };
   }
 
+  componentDidUpdate() {
+    if (this.state.error === null) failedBoundaries.delete(this);
+    else failedBoundaries.add(this);
+  }
+
+  componentDidMount() {
+    if (this.state.error !== null) failedBoundaries.add(this);
+  }
+
+  componentWillUnmount() {
+    failedBoundaries.delete(this);
+  }
+
   private retry = () => {
-    this.props.clearCache();
-    this.setState({ error: null });
+    const { clearCache } = this.props;
+    clearCache();
+    for (const boundary of [...failedBoundaries]) if (boundary.props.clearCache === clearCache) boundary.setState({ error: null });
   };
 
   render() {
     const { error } = this.state;
     if (error === null) return this.props.children;
     if (!isLoadError(error)) throw error;
-    return <LoadErrorMessage onRetry={this.retry} />;
+    return this.props.errorFallback ?? <LoadErrorMessage onRetry={this.retry} />;
   }
 }
 
@@ -51,13 +68,24 @@ export function LoadErrorMessage({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+const clearScreenData = () => clearScreenDataCache();
+
 const subscribeNothing = () => () => {};
 
 // 静的書き出しのビルドではデータを読まない（ビルド時に読むと、そのときのデータが HTML に固まってしまう）。
 // ビルドとハイドレーションのあいだは骨組みを出し、ブラウザで動き出してから読み込む
-export function ScreenDataBoundary({ children, fallback = <ScreenSkeleton /> }: { children: ReactNode; fallback?: ReactNode }) {
+// errorFallback：狭い欄で、読めなかったときに再試行のボタンの代わりに出すもの（同じ画面のどこかにボタンがあるときだけ使う）
+export function ScreenDataBoundary({
+  children,
+  fallback = <ScreenSkeleton />,
+  errorFallback,
+}: {
+  children: ReactNode;
+  fallback?: ReactNode;
+  errorFallback?: ReactNode;
+}) {
   return (
-    <DataBoundary fallback={fallback} clearCache={() => clearScreenDataCache()}>
+    <DataBoundary fallback={fallback} errorFallback={errorFallback} clearCache={clearScreenData}>
       {children}
     </DataBoundary>
   );
@@ -65,7 +93,18 @@ export function ScreenDataBoundary({ children, fallback = <ScreenSkeleton /> }: 
 
 // 読み込み中の骨組みと、失敗したときの再試行。clearCache は「もう一度読み込む」で捨てるキャッシュ
 // （画面のデータは ScreenDataBoundary、地図のデータは 021 の MapDataBoundary が渡す）
-export function DataBoundary({ children, fallback, clearCache }: { children: ReactNode; fallback: ReactNode; clearCache: () => void }) {
+export function DataBoundary({
+  children,
+  fallback,
+  clearCache,
+  errorFallback,
+}: {
+  children: ReactNode;
+  fallback: ReactNode;
+  // 同じデータを読む枠には同じ関数を渡す（1か所の再試行で全部がやり直せるように）
+  clearCache: () => void;
+  errorFallback?: ReactNode;
+}) {
   const inBrowser = useSyncExternalStore(
     subscribeNothing,
     () => true,
@@ -73,7 +112,7 @@ export function DataBoundary({ children, fallback, clearCache }: { children: Rea
   );
   if (!inBrowser) return fallback;
   return (
-    <LoadErrorBoundary clearCache={clearCache}>
+    <LoadErrorBoundary clearCache={clearCache} errorFallback={errorFallback}>
       <Suspense fallback={fallback}>{children}</Suspense>
     </LoadErrorBoundary>
   );

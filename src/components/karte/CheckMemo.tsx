@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScreenDataBoundary, useScreenData } from "@/components/data/ScreenDataBoundary";
 import { PixelIcon, type IconId } from "@/components/pixel/PixelIcon";
 import { buttonClassName } from "@/components/ui/Button";
 import { HOUSING_LABELS } from "@/lib/conditions/labels";
@@ -10,6 +11,9 @@ import { useShitamiMemo } from "@/lib/karte/useShitamiMemo";
 import type { DistrictId } from "@/lib/town-district/resolve";
 import { CARD_PICTURES } from "./KarteEntries";
 import { AddToShitamiButton } from "./ShitamiMemo";
+import { HousingFigure, MemoFigureSkeleton, TransportFigure, WalkFigure } from "./TopFigures";
+
+type Chosen = Conditions & { district: DistrictId };
 
 // 「わが家の確認ポイント」（2026-11-07 まさゆきさんの提案と見本の並び。028。はじめの名前は「わが家の確認メモ」）。見出しと分野のタブのあいだに置く。
 // 気になることを調べる入口。下の「わが家の下見プラン」（現地でやることを見返すリスト）と使い分ける（2026-11-10 まさゆきさん。036）。
@@ -82,6 +86,7 @@ export function CheckMemo({
                 <p className="text-sm text-ink-muted">{item.note}</p>
               </div>
             </div>
+            <MemoFigure item={item} conditions={conditions} />
             <Link href={hrefFor(item)} className={buttonClassName("secondary", `${button} text-sm`)}>
               {item.action}
               <span aria-hidden="true">→</span>
@@ -108,6 +113,33 @@ function MemoPicture({ item, conditions }: { item: CheckMemoItem; conditions: Co
     // eslint-disable-next-line @next/next/no-img-element -- 静的書き出しなので WebP をそのまま出す
     <img src={propSrc(prop, 240)} srcSet={propSrcSet(prop)} sizes="96px" alt="" loading="lazy" draggable={false} className={className} />
   );
+}
+
+// 問いに合う数字を1つ（059）。問いとボタンはデータを待たずに出し、数字だけがあとから入る。
+// 読めなかったときの「もう一度読み込む」は下のカードの欄にあるので、ここでは短い文だけを出す
+function MemoFigure({ item, conditions }: { item: CheckMemoItem; conditions: Chosen }) {
+  const id = item.id;
+  return (
+    <div className="rounded-button bg-surface px-3 py-2">
+      {id === "childcare" ? (
+        <WalkFigure district={conditions.district} size="memo" />
+      ) : (
+        <ScreenDataBoundary
+          fallback={<MemoFigureSkeleton card={id === "housing" ? "housing" : "transport"} conditions={conditions} />}
+          errorFallback={<p className="text-sm">データを読み込めませんでした</p>}
+        >
+          <MemoDataFigure id={id} conditions={conditions} />
+        </ScreenDataBoundary>
+      )}
+    </div>
+  );
+}
+
+function MemoDataFigure({ id, conditions }: { id: "car-free" | "housing"; conditions: Chosen }) {
+  const data = useScreenData();
+  const district = data.districts[conditions.district];
+  if (id === "housing") return <HousingFigure district={district} rent={data.rent} housing={conditions.housing} />;
+  return <TransportFigure district={district} car={conditions.car} size="memo" />;
 }
 
 // 問いに合う下見プランの項目があれば「＋ 下見プランに入れる」を添える（子ども→学校のまわりを歩く、車0台→バスで街へ行って帰る、

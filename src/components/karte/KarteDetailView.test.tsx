@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { EvacuationSite, ScreenData } from "@/lib/data/screen-data";
 import { NOTICES } from "@/lib/notices";
 import { url } from "@/test/fake-navigation";
+import { stubSchoolWalkFetch } from "@/test/school-walk-file";
 import { KANAE, karteScreenData } from "@/test/karte-fixture";
 import { availableFixture, compareCityFixture, compareMetricFixture, screenDataFixture, sourceFixture } from "@/test/screen-data-fixture";
 import { KarteDetailView } from "./KarteDetailView";
@@ -44,6 +45,7 @@ const houseOption = (name: string) => within(houseCard()).getByRole("heading", {
 
 beforeEach(() => {
   screenData = karteScreenData();
+  stubSchoolWalkFetch();
   localStorage.clear();
 });
 

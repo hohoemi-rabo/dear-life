@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ScreenData } from "@/lib/data/screen-data";
 import { NOTICES } from "@/lib/notices";
 import { url } from "@/test/fake-navigation";
+import { stubSchoolWalkFetch } from "@/test/school-walk-file";
 import { karteScreenData } from "@/test/karte-fixture";
 import { KarteView } from "./KarteView";
 
@@ -48,6 +49,7 @@ async function chooseTab(name: string) {
 
 beforeEach(() => {
   screenData = karteScreenData();
+  stubSchoolWalkFetch();
   localStorage.clear();
 });
 
@@ -55,7 +57,7 @@ describe("KarteView：並びと上部の一文（F-03・4章）", () => {
   it("子どもありは子育て・学校を先に置く。大きいカード4つと小さいカード3つに分け、タブは「すべて」と7項目を同じ順で。大切にしたいことがなければ一文は出さない", async () => {
     await open("d=kanae&a=2&k=1&h=new");
     expect(titlesIn("くらしの項目")).toEqual(["子育て・学校", "住まい", "交通", "防災"]);
-    expect(minorTitles().map((text) => text?.slice(0, 4))).toEqual(["人口地区", "公共施設", "支援制度"]);
+    expect(minorTitles().map((text) => text?.slice(0, 4))).toEqual(["人口12", "公共施設", "支援制度"]);
     expect(tabLabels()).toEqual(["すべて", "子育て・学校", "住まい", "交通", "防災", "人口", "公共施設", "支援制度"]);
     expect(screen.queryByRole("note", { name: "表示の順番" })).toBeNull();
     expect(screen.getByText("鼎の暮らしを、ひとつずつ確かめよう。")).toBeInTheDocument();

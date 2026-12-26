@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { DataSourceNote } from "@/components/data/DataSourceNote";
-import { DataStateMessage } from "@/components/data/DataStateMessage";
+import { DataStateLabel, DataStateMessage } from "@/components/data/DataStateMessage";
 import { useScreenData } from "@/components/data/ScreenDataBoundary";
 import { PixelIcon } from "@/components/pixel/PixelIcon";
 import { usePrintMode } from "@/components/print/PrintMode";
 import { KarteCardIcon } from "./KarteCardIcon";
+import { EvacuationFigure, TransportFigure, WalkFigure } from "./TopFigures";
 import { buttonClassName } from "@/components/ui/Button";
 import { TradeCount } from "@/components/ui/TradeCount";
 import { SourceNote } from "@/components/ui/SourceNote";
@@ -97,6 +98,7 @@ export function KarteEntries({
         card="transport"
         question={transportQuestion(conditions.car)}
         summary={KARTE_ENTRY_SUMMARIES.transport.text}
+        figure={<TransportFigure district={district} car={conditions.car} size="card" />}
         hints={[KARTE_ENTRY_HINTS.transport, ...(hasNoCar(conditions) ? [NOTICES.carFree] : [])]}
         href={detailHref("transport")}
       />
@@ -106,6 +108,7 @@ export function KarteEntries({
         card="disaster"
         question={KARTE_ENTRY_QUESTIONS.disaster}
         summary={KARTE_ENTRY_SUMMARIES.disaster.text}
+        figure={<EvacuationFigure district={district} />}
         hints={[KARTE_ENTRY_HINTS.disaster]}
         href={detailHref("disaster")}
       />
@@ -130,7 +133,7 @@ export function KarteEntries({
         <ul aria-label="そのほかの項目" className="grid gap-3 md:grid-cols-3 md:gap-4">
           {minor.map((card) => (
             <li key={card} id={printing ? undefined : karteCardAnchor(card)} className={`flex scroll-mt-4 break-inside-avoid rounded-card ${glow}`}>
-              <MinorEntry card={card} href={detailHref(card)} />
+              <MinorEntry card={card} href={detailHref(card)} figure={card === "population" ? <PopulationCount state={district.population} /> : null} />
             </li>
           ))}
         </ul>
@@ -239,6 +242,7 @@ function EntryFrame({
   question,
   picture,
   beside,
+  figure,
   children,
   footer,
   href,
@@ -248,6 +252,8 @@ function EntryFrame({
   question: string;
   picture: ReactNode;
   beside?: ReactNode;
+  // 主な数字（059）。画面では絵の下、紙では絵の横に置く（下に置くと、買うの「カルテのまとめ」が2ページから3ページに増える）
+  figure?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
   href: string;
@@ -255,6 +261,7 @@ function EntryFrame({
   action?: string;
 }) {
   const memoTag = useContext(MemoTagContext);
+  const printing = usePrintMode();
   return (
     <article className="flex w-full flex-col gap-3 rounded-card border border-line bg-surface p-4 shadow-card md:p-5">
       <div className="flex gap-2 md:gap-3">
@@ -268,9 +275,11 @@ function EntryFrame({
           </div>
           <p className="text-base font-bold md:text-lg">{question}</p>
           {beside}
+          {printing && figure}
         </div>
         <div className="flex w-[40%] max-w-[240px] shrink-0 items-start justify-end">{picture}</div>
       </div>
+      {!printing && figure}
       {children}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex min-w-0 flex-1 basis-56 flex-col gap-2">{footer}</div>
@@ -471,6 +480,7 @@ function ChildcareEntry({ district, href }: { district: DistrictData; href: stri
       question={KARTE_ENTRY_QUESTIONS.childcare}
       href={href}
       picture={<EntryPicture prop="karte-childcare" />}
+      figure={<WalkFigure district={district.id} size="card" />}
       footer={
         <>
           <Hint>{KARTE_ENTRY_HINTS.childcare}</Hint>
@@ -519,17 +529,19 @@ function firstSourced(states: readonly DataState<unknown>[]): SourceInfo | null 
   return null;
 }
 
-// 交通・防災：問いと一言だけ（数字は詳細のページで出す）
+// 交通・防災：問いと一言、主な数字を1つ（059。くわしい数字は詳細のページで出す）
 function MainEntry({
   card,
   question,
   summary,
+  figure,
   hints,
   href,
 }: {
   card: "transport" | "disaster";
   question: string;
   summary: string;
+  figure: ReactNode;
   hints: readonly string[];
   href: string;
 }) {
@@ -540,6 +552,7 @@ function MainEntry({
       href={href}
       picture={<EntryPicture prop={CARD_PICTURES[card]} />}
       beside={<p className="text-sm">{summary}</p>}
+      figure={figure}
       footer={hints.map((hint) => (
         <Hint key={hint}>{hint}</Hint>
       ))}
@@ -548,7 +561,8 @@ function MainEntry({
 }
 
 // 小さいカード（人口・公共施設・支援制度）。カード全体が詳細へのリンク。PC は下にボタンの形、スマホは1行で右に「›」
-function MinorEntry({ card, href }: { card: MinorKarteCard; href: string }) {
+// 人口は、名前のすぐ下に地区の人口を出す（059）
+function MinorEntry({ card, href, figure }: { card: MinorKarteCard; href: string; figure: ReactNode }) {
   const summary = KARTE_ENTRY_SUMMARIES[card];
   return (
     <Link
@@ -559,7 +573,10 @@ function MinorEntry({ card, href }: { card: MinorKarteCard; href: string }) {
         <KarteCardIcon card={card} />
         {/* iPad の縦（md）はカードが細いので、名前・絵・説明を縦に積む。絵を説明の右に置くのは lg から（2026-11-07 まさゆきさん） */}
         <span className="flex min-w-0 flex-1 flex-col gap-1 md:grid md:grid-cols-1 lg:grid-cols-[minmax(0,1fr)_7rem] lg:grid-rows-[auto_1fr] lg:gap-x-2">
-          <span className="text-lg font-bold lg:col-start-1">{KARTE_CARD_LABELS[card]}</span>
+          <span className="flex flex-col lg:col-start-1">
+            <span className="text-lg font-bold">{KARTE_CARD_LABELS[card]}</span>
+            {figure}
+          </span>
           <span className="hidden w-28 md:block md:justify-self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <EntryPicture prop={CARD_PICTURES[card]} sizes="112px" />
           </span>
@@ -586,5 +603,15 @@ function MinorEntry({ card, href }: { card: MinorKarteCard; href: string }) {
         <span aria-hidden="true">→</span>
       </span>
     </Link>
+  );
+}
+
+function PopulationCount({ state }: { state: DistrictData["population"] }) {
+  if (state.status !== "available") return <DataStateLabel state={state} />;
+  return (
+    <span className="whitespace-nowrap text-2xl font-extrabold tabular-nums">
+      {state.value.total.toLocaleString("ja-JP")}
+      <span className="ml-0.5 text-base">人</span>
+    </span>
   );
 }

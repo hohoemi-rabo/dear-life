@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { DataStateMessage } from "@/components/data/DataStateMessage";
 import { usePrintMode } from "@/components/print/PrintMode";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { loadSchoolWalkData } from "@/lib/school-walk/load";
+import { useSchoolWalk } from "@/lib/school-walk/useSchoolWalk";
 import {
   WALK_BANDS,
   WALK_METERS_PER_MINUTE,
@@ -13,7 +13,6 @@ import {
   shortSchoolName,
   type LngLat,
   type SchoolWalk,
-  type SchoolWalkData,
 } from "@/lib/school-walk/walk";
 import type { DistrictId } from "@/lib/town-district/resolve";
 import { NoticeBox, PanelTitle } from "./DetailCard";
@@ -22,27 +21,11 @@ import { WalkTimeMap } from "./WalkTimeMap";
 // 小学校まで歩いて何分？（053。見本 karte-detail-childcare-walk-*.png）。カルテの子育て・学校の「通う学校（学区）」のタブの下に出す。
 // 数字2つ（中心市街地は3校の表）→ 地図を押す → 押した場所の時間、の流れはどの地区も同じ（2026-12-11 まさゆきさん）
 
-type LoadState = { status: "loading" } | { status: "ready"; data: SchoolWalkData } | { status: "failed" };
-
 export function SchoolWalkPanel({ district, districtName }: { district: DistrictId; districtName: string }) {
-  const [state, setState] = useState<LoadState>({ status: "loading" });
-  useEffect(() => {
-    let active = true;
-    loadSchoolWalkData().then(
-      (data) => active && setState({ status: "ready", data }),
-      (error: unknown) => {
-        console.warn(error);
-        if (active) setState({ status: "failed" });
-      },
-    );
-    return () => {
-      active = false;
-    };
-  }, []);
+  const state = useSchoolWalk(district);
 
   if (state.status === "loading") return <Skeleton className="h-64 w-full" />;
-  // 半分の家の時間が短い順（見本の中心市街地の表の順）
-  const schools = state.status === "ready" ? [...state.data.schools.filter((school) => school.district === district)].sort((a, b) => a.medianMinutes - b.medianMinutes) : [];
+  const schools = state.status === "ready" ? state.schools : [];
   if (schools.length === 0) {
     return (
       <div className="flex flex-col gap-3">

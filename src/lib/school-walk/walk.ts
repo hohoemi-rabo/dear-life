@@ -52,6 +52,9 @@ export type SchoolWalkData = {
   schools: readonly SchoolWalk[];
 };
 
+// 通う小学校が町で3校に分かれる地区。読み込み中に、学校ごとに並べる高さをとっておくのに使う（059）
+export const SPLIT_SCHOOL_DISTRICT: DistrictId = "chushin";
+
 // 「上郷小学校」→「上郷小」（見出し・札・表で使う短い名前）
 export function shortSchoolName(name: string): string {
   return name.replace(/学校$/, "");

@@ -7,6 +7,7 @@ import { karteLayout } from "@/lib/conditions/karte-order";
 import { KARTE_CARD_LABELS, type KarteCard } from "@/lib/conditions/labels";
 import type { Conditions } from "@/lib/conditions/model";
 import { useShitamiMemo } from "@/lib/karte/useShitamiMemo";
+import { loadSchoolWalkData } from "@/lib/school-walk/load";
 import type { DistrictId } from "@/lib/town-district/resolve";
 import { KarteCardIcon } from "./KarteCardIcon";
 
@@ -26,8 +27,10 @@ let documentLoading: Promise<void> | null = null;
 const documentListeners = new Set<() => void>();
 
 export function loadKartePrintDocument(): Promise<void> {
-  documentLoading ??= import("./KartePrintDocument").then(
-    (loaded) => {
+  // 紙に出す歩く時間（059）も一緒に待つ。読めなくても、ほかの数字は印刷できるようにする（紙には「データ未取得」と出る）
+  const walk = loadSchoolWalkData().catch(() => null);
+  documentLoading ??= Promise.all([import("./KartePrintDocument"), walk]).then(
+    ([loaded]) => {
       documentComponent = loaded.KartePrintDocument;
       for (const listener of documentListeners) listener();
     },

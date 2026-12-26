@@ -4,6 +4,9 @@ import type { HousingTenure, RentReference } from "../data/screen-data.ts";
 
 export const RENT_TITLE = "飯田市の民営借家の家賃の平均";
 
+// せまい欄（カルテの確認ポイント。059）での名前
+export const RENT_SHORT_TITLE = "飯田市の家賃の平均";
+
 // 家賃の参考値に必ず添える断り書き（要件 5章の相場の注意書きにならう）
 export const RENT_NOTICE = "飯田市全体の平均で、地区ごとの値ではありません。今募集している物件の家賃でもありません。";
 

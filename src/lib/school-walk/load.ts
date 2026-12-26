@@ -26,15 +26,23 @@ export function parseSchoolWalkData(raw: unknown): SchoolWalkData {
 }
 
 let pending: Promise<SchoolWalkData> | null = null;
+let loaded: SchoolWalkData | null = null;
+// つながったまま返ってこないときに、骨組みを出し続けない
+const TIMEOUT_MS = 20_000;
+
+// もう読めているデータ。まだなら null
+export function loadedSchoolWalkData(): SchoolWalkData | null {
+  return loaded;
+}
 
 // 1回だけ読む。失敗したら次に開いたときに読み直す
 export function loadSchoolWalkData(): Promise<SchoolWalkData> {
-  pending ??= fetch(SCHOOL_WALK_URL)
+  pending ??= fetch(SCHOOL_WALK_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) })
     .then((response) => {
       if (!response.ok) throw new Error(`歩く時間のファイルを読めませんでした（HTTP ${response.status}）`);
       return response.json();
     })
-    .then(parseSchoolWalkData)
+    .then((raw) => (loaded = parseSchoolWalkData(raw)))
     .catch((error: unknown) => {
       pending = null;
       throw error;
