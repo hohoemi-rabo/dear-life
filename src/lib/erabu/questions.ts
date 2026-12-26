@@ -1,5 +1,6 @@
 // えらぶ画面の質問の並びと進み方（016・要件 F-01）。1画面に1問。
 // 地区を最初に聞く：返事（F-10・要件 4章）はどれも「その地区の」データなので、地区が決まってからでないと返せないため
+import type { CarCount } from "../conditions/labels.ts";
 import type { Conditions } from "../conditions/model.ts";
 
 export type QuestionId = "district" | "family" | "housing" | "car" | "priorities";
@@ -49,7 +50,7 @@ export const QUESTIONS: readonly Question[] = [
     title: "車は、何台で暮らす？",
     lead: "移動のかたちも、わが家に合わせて。",
     // 2026-11-06 に必須にした（まさゆきさん）。カルテが変わるのは車を持つか持たないかだけで、「まだ決めない」は
-    // 1台と同じ車のある暮らしを見せていたので、迷う人にも 0台 か車ありかを選んでもらう
+    // 1台と同じ車のある暮らしを見せていたため。開いたときは 0台 を選んでおく（withCarDefault。063）
     optional: false,
     nextLabel: "大切にしたいことへ",
   },
@@ -74,7 +75,15 @@ function indexOf(id: QuestionId): number {
   return QUESTION_IDS.indexOf(id);
 }
 
-// 地区を選ぶまでは地区より後ろの、車を選ぶまでは車より後ろの質問に進めない（どちらも必須の質問で、初期値がないため）
+// 車の質問を開いたとき、まだ選んでいなければ 0台 を選んだ状態で見せる（063。2026-12-26 まさゆきさん）。
+// 条件の初期値（DEFAULT_CONDITIONS）には入れない：車のない前からの URL は、くらしやカルテで今までどおり「未選択」として開く
+export const CAR_QUESTION_DEFAULT: CarCount = 0;
+
+export function withCarDefault(id: QuestionId, conditions: Conditions): Conditions {
+  return id === "car" && conditions.car === null ? { ...conditions, car: CAR_QUESTION_DEFAULT } : conditions;
+}
+
+// 地区を選ぶまでは地区より後ろの、車の質問を通るまでは車より後ろの質問に進めない
 export function canOpenQuestion(id: QuestionId, conditions: Pick<Conditions, "district" | "car">): boolean {
   if (conditions.district === null) return indexOf(id) <= indexOf("district");
   return conditions.car !== null || indexOf(id) <= indexOf("car");

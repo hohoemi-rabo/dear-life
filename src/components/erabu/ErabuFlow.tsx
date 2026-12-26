@@ -20,6 +20,7 @@ import { hasNoCar, type Conditions } from "@/lib/conditions/model";
 import { conditionsHref } from "@/lib/conditions/url";
 import { updatedConditionParams, useConditions } from "@/lib/conditions/useConditions";
 import {
+  CAR_QUESTION_DEFAULT,
   canProceed,
   isAtOrAfter,
   nextQuestion,
@@ -27,6 +28,7 @@ import {
   QUESTION_PARAM,
   questionOf,
   resolveQuestion,
+  withCarDefault,
   type QuestionId,
 } from "@/lib/erabu/questions";
 import { erabuBaseFor } from "@/lib/illust/assets";
@@ -46,15 +48,18 @@ export function ErabuFlow() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
-  const { conditions, setConditions } = useConditions();
-  const current = resolveQuestion(searchParams.get(QUESTION_PARAM), conditions);
+  const { conditions: chosen, setConditions } = useConditions();
+  const current = resolveQuestion(searchParams.get(QUESTION_PARAM), chosen);
+  const conditions = withCarDefault(current, chosen);
   const question = questionOf(current);
   const previous = previousQuestion(current);
   const next = nextQuestion(current);
 
-  // 選んですぐ押しても選んだものを落とさないよう、描画したときの条件ではなく最新の URL の条件を持って進む（057）
+  // 選んですぐ押しても選んだものを落とさないよう、描画したときの条件ではなく最新の URL の条件を持って進む（057）。
+  // 車を選ばずに車の質問より先へ進むときは、選んだ状態で見せていた 0台 を URL に入れる（063）
   const goTo = (id: QuestionId, update: Partial<Conditions> = {}) => {
-    const params = updatedConditionParams(update);
+    const passesCar = id !== "car" && isAtOrAfter(id, "car");
+    const params = updatedConditionParams((latest) => ({ ...(passesCar ? { car: latest.car ?? CAR_QUESTION_DEFAULT } : {}), ...update }));
     params.set(QUESTION_PARAM, id);
     router.push(`${pathname}?${params.toString()}`);
   };
@@ -322,9 +327,9 @@ function ErabuPreview({
         facing={atPriorities ? "back" : "front"}
       />
       {atPriorities && <PriorityMarkLayer priorities={conditions.priorities} housing={conditions.housing} background={background} />}
-      {/* 車の台数のひと言（未選択なら「まだ未定」）。PC は右の列を詰めるため、絵の左下に小さく出す（2026-11-06 まさゆきさん）。
+      {/* 車の台数のひと言。PC は右の列を詰めるため、絵の左下に小さく出す（2026-11-06 まさゆきさん）。
           スマホは選択肢の下に出しているので、ここは PC だけ。読み上げは絵の名前（label）の「車N台」で足りる */}
-      {question === "car" && <StageTag>{conditions.car === null ? "車の台数はまだ未定です" : CAR_STAGES[conditions.car]}</StageTag>}
+      {question === "car" && conditions.car !== null && <StageTag>{CAR_STAGES[conditions.car]}</StageTag>}
     </PreviewFrame>
   );
 }

@@ -231,15 +231,31 @@ describe("ErabuFlow：質問の進行", () => {
     expect(screen.getByRole("button", { name: "お父さん" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("車は必須：選ぶまで次へを押せず、「まだ決めない」もない。0台を選べば大切なことへ進める", async () => {
+  it("車は 0台 を選んだ状態で開き、そのまま進むと c=0 が URL に入る。「まだ決めない」はない（063）", async () => {
     await open("d=kamisato&q=car");
-    expect(screen.getByRole("button", { name: /大切にしたいことへ/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /^0台/ })).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByRole("button", { name: "まだ決めない" })).not.toBeInTheDocument();
-    expect(within(screen.getByRole("group", { name: /^わが家のプレビュー/ })).getByText("車の台数はまだ未定です")).toBeInTheDocument();
-    await tap(/^0台/);
+    expect(screen.getByRole("button", { name: /バス停と駅を地図で見る/ })).toBeInTheDocument();
     await tap(/大切にしたいことへ/);
     expect(params().get("c")).toBe("0");
     expect(params().get("q")).toBe("priorities");
+  });
+
+  it("車：1台を押してすぐ進んでも、0台に戻さない（063・057）", async () => {
+    await open("d=kamisato&q=car");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /^1台/ }));
+      fireEvent.click(screen.getByRole("button", { name: /大切にしたいことへ/ }));
+    });
+    expect(params().get("c")).toBe("1");
+    expect(params().get("q")).toBe("priorities");
+  });
+
+  it("車：選ばずにもどるときは、車を URL に入れない（063）", async () => {
+    await open("d=kamisato&q=car");
+    await tap(/もどる/);
+    expect(params().get("q")).toBe("housing");
+    expect(params().get("c")).toBeNull();
   });
 
   it("車を選んでいないのに大切なことを開くと、車の質問に戻す", async () => {
@@ -381,7 +397,7 @@ describe("ErabuFlow：選ぶたびの返事（要件 4章）", () => {
 
   it("車：選んだ台数の帯と、プレビューの車。必須なので、もう一度押しても外さない。返事のカードは出さない（028 見本）", async () => {
     await open("d=kamisato&a=2&k=1&h=new&q=car");
-    expect(screen.queryByText(/の暮らしを想像します/)).not.toBeInTheDocument();
+    expectStage("車なしの暮らしを想像します");
     await tap(/^1台/);
     expect(params().get("c")).toBe("1");
     expectStage("家族で1台の暮らしを想像します");
