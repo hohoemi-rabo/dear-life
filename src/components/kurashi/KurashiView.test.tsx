@@ -506,7 +506,7 @@ describe("KurashiView：上郷・冬の風景とピン（028）", () => {
     expect(screen.queryByRole("button", { name: "雪の道" })).not.toBeInTheDocument();
   });
 
-  it("車0台：バス・電車のピンのシートに、バス停の名前と時刻を出さずに行けるバス停の数・いつの時刻表か・gofreely の枠・カルテの交通へのボタンを出す（036）", async () => {
+  it("車0台：バス・電車のピンのシートに、バス停の名前と時刻を出さずに行けるバス停の数・いつの時刻表か・GoFreely の枠・カルテの交通へのボタンを出す（036）", async () => {
     await open("d=kamisato&a=2&k=1&h=new&c=0&s=winter");
     await act(async () => {
       fireEvent.click(pin("バス・電車"));
@@ -515,9 +515,9 @@ describe("KurashiView：上郷・冬の風景とピン（028）", () => {
     expect(sheet).toHaveTextContent("土曜日の時刻表では、上郷のバス停25か所すべてから、飯田駅へ乗りかえなしで行けるバスがあります。");
     expect(sheet).not.toHaveTextContent("10:01");
     expect(within(sheet).getByText("2027年1月16日（土）の時刻表")).toBeInTheDocument();
-    const gofreely = within(sheet).getByRole("region", { name: "家からの行き方は gofreely で" });
-    expect(within(gofreely).getByRole("link", { name: /gofreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely.rabo-hohoemi.workers.dev/");
-    expect(within(gofreely).getByRole("link", { name: /gofreely で行き方を調べる/ })).toHaveAttribute("target", "_blank");
+    const gofreely = within(sheet).getByRole("region", { name: "家からの行き方は GoFreely で" });
+    expect(within(gofreely).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely.rabo-hohoemi.workers.dev/");
+    expect(within(gofreely).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("target", "_blank");
     expect(sheet).toHaveTextContent("出典：GTFSデータリポジトリ「南信州のバス」");
     expect(within(sheet).getByRole("link", { name: /バスと電車を確かめる/ })).toHaveAttribute(
       "href",
@@ -604,7 +604,7 @@ describe("KurashiView：上郷・冬の風景とピン（028）", () => {
     expect(bus).toHaveTextContent("鼎のバス停25か所すべてから、飯田駅へ乗りかえなしで行けるバスがあります。");
     expect(bus).toHaveTextContent("車を使わずに出かけます");
     expect(bus).not.toHaveTextContent("電車の便");
-    expect(within(bus).getByRole("link", { name: /gofreely で行き方を調べる/ })).toBeInTheDocument();
+    expect(within(bus).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toBeInTheDocument();
     expect(within(bus).getByRole("link", { name: /バスを確かめる/ })).toHaveAttribute("href", "/karte/transport?s=winter&d=kanae&a=2&k=1&h=new&c=0");
     cleanup();
 
@@ -615,7 +615,7 @@ describe("KurashiView：上郷・冬の風景とピン（028）", () => {
     const train = screen.getByRole("dialog", { name: /^鼎の駅/ });
     expect(train).toHaveTextContent("車を使わずに出かけます");
     expect(train).not.toHaveTextContent("乗りかえなしで行けるバス");
-    expect(within(train).queryByRole("link", { name: /gofreely/ })).not.toBeInTheDocument();
+    expect(within(train).queryByRole("link", { name: /GoFreely/ })).not.toBeInTheDocument();
     expect(within(train).getByRole("link", { name: /電車を確かめる/ })).toHaveAttribute("href", "/karte/transport?s=winter&d=kanae&a=2&k=1&h=new&c=0");
   });
 

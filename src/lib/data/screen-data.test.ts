@@ -300,6 +300,19 @@ describe("parseScreenData：おでかけの便（010・026）", () => {
     expect(parseScreenData(withBus({}), TODAY).districts.kanae.schoolZones).toEqual({ status: "unavailable" });
   });
 
+  it("出典で「旭ケ丘」と書かれた中学校を、画面では「旭ヶ丘」にそろえる（062）", () => {
+    const zone = { town_name: "北方", elementary_schools: ["伊賀良小学校"], junior_high_schools: ["旭ケ丘中学校"], is_partial: false };
+    const kanae = parseScreenData(
+      raw({
+        sources: [source("iida_school_zone_rule"), source("reinfolib_xkt005")],
+        kanae: { school_zones: section("iida_school_zone_rule", [zone]), junior_high_school_districts: section("reinfolib_xkt005", [{ school_name: "旭ケ丘中学校" }]) },
+      }),
+      TODAY,
+    ).districts.kanae;
+    expect(kanae.schoolZones).toMatchObject({ value: [{ juniorHighSchools: ["旭ヶ丘中学校"] }] });
+    expect(kanae.juniorHighSchoolDistricts).toMatchObject({ value: ["旭ヶ丘中学校"] });
+  });
+
   it("時刻表の有効期間を過ぎたらデータ未取得。最終日までは使う", () => {
     expect(parseScreenData(withBus({ valid_until: "2026-10-25" }), TODAY).districts.kanae.busOuting).toEqual({ status: "unavailable" });
     expect(parseScreenData(withBus({ valid_until: TODAY }), TODAY).districts.kanae.busOuting.status).toBe("available");

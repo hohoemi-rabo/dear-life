@@ -1,6 +1,6 @@
 // 冬・車0台のバスのおでかけを、バス停の名前を出さずに伝える一文（036。2026-11-11 まさゆきさん：
 // 乗る所は住む場所で決まるので、名前を出すと「そのバス停から乗る」と受け取られる）。
-// 家の近くのバス停からの便は gofreely で調べてもらう（要件 1.1）
+// 家の近くのバス停からの便は GoFreely で調べてもらう（要件 1.1）
 import type { BusOuting } from "../data/screen-data.ts";
 import { formatJaDateWithWeekday } from "../format.ts";
 

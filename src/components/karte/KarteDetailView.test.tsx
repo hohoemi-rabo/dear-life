@@ -234,7 +234,7 @@ describe("KarteDetailView：住まい以外（住まいと同じ形：大きい�
     expect(card("交通")).toHaveTextContent("地区内に駅はありません。");
   });
 
-  it("車0台の冬のおでかけのタブは、バス停の名前と時刻は出さずに行けるバス停の数・注意書き・gofreely の枠を出す（036）", async () => {
+  it("車0台の冬のおでかけのタブは、バス停の名前と時刻は出さずに行けるバス停の数・注意書き・GoFreely の枠を出す（036）", async () => {
     await open("transport", "d=kanae&a=2&k=0&h=new&c=0");
     await choose(/冬のおでかけ/);
     expect(figure()).toHaveTextContent("飯田駅へ乗りかえなしで行けるバスがあるバス停（土曜）");
@@ -245,7 +245,7 @@ describe("KarteDetailView：住まい以外（住まいと同じ形：大きい�
     expect(main).toHaveTextContent("鼎のバス停25か所すべてから、飯田駅へ乗りかえなしで行けるバスがあります。");
     expect(main).toHaveTextContent("2027年1月16日（土）の時刻表で数えました");
     expect(main).not.toHaveTextContent("鼎公民館前");
-    expect(within(main).getByRole("link", { name: /gofreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely.rabo-hohoemi.workers.dev/");
+    expect(within(main).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely.rabo-hohoemi.workers.dev/");
     expect(within(basis()).getByRole("row", { name: /出典/ })).toHaveTextContent("GTFSデータリポジトリ「南信州のバス」");
   });
 

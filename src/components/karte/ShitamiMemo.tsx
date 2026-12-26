@@ -158,7 +158,7 @@ export function ShitamiMemoSection({ conditions, links }: { conditions: Chosen; 
   );
 }
 
-// プランからたどる先。どれも今のカルテ・地図・gofreely へのリンク（新しい地図や経路検索は作らない）
+// プランからたどる先。どれも今のカルテ・地図・GoFreely へのリンク（新しい地図や経路検索は作らない）
 export type ShitamiLinks = { map: string; housing: string };
 
 // 1項目。閉じた形は絵・名前・当日にすることの一文・開く印。開いた形は確認点の箱・リンク・「プランから外す」
@@ -257,7 +257,7 @@ function EntryBody({ id, conditions, links, remove }: { id: ShitamiItemId; condi
 }
 
 // バスで街へ行って帰る：バス停の名前と時刻は出さず、地区のバス停のうち乗りかえなしで行けるバス停の数を出す（036。2026-11-11 まさゆきさん）。
-// 家の近くのバス停からの便は gofreely の枠で調べてもらう
+// 家の近くのバス停からの便は GoFreely の枠で調べてもらう
 function BusBody({ item, conditions, links, remove }: { item: ShitamiItem; conditions: Chosen; links: ShitamiLinks; remove: ReactNode }) {
   const outing = useScreenData().districts[conditions.district].busOuting;
   return (

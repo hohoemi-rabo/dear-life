@@ -503,7 +503,7 @@ describe("KarteView：わが家の下見プラン（036。はじめの名前は�
     expect(document.getElementById("shitami-memo")).toBe(memo());
   });
 
-  it("入れた項目だけを決まった並びで出し、開くと確認点とリンクが出る。バスはバス停の名前と時刻を出さず、行けるバス停の数と gofreely の枠を出す", async () => {
+  it("入れた項目だけを決まった並びで出し、開くと確認点とリンクが出る。バスはバス停の名前と時刻を出さず、行けるバス停の数と GoFreely の枠を出す", async () => {
     localStorage.setItem("dearlife:shitami-memo:kanae", '["old-house-questions","bus-to-town"]');
     await open("s=winter&d=kanae&a=2&k=1&h=old&c=0");
     const titles = within(memo())
@@ -523,7 +523,7 @@ describe("KarteView：わが家の下見プラン（036。はじめの名前は�
     expect(entry("バスで街へ行って帰る")).not.toHaveTextContent("鼎公民館前");
     expect(entry("バスで街へ行って帰る")).not.toHaveTextContent("10:01");
     expect(bus.getByRole("link", { name: /地図でバス停を見る/ })).toHaveAttribute("href", "/chizu?s=winter&d=kanae&a=2&k=1&h=old&c=0");
-    expect(bus.getByRole("link", { name: /gofreely で行き方を調べる/ })).toBeInTheDocument();
+    expect(bus.getByRole("link", { name: /GoFreely で行き方を調べる/ })).toBeInTheDocument();
 
     const house = within(entry("古めの家で聞くこと"));
     expect(house.getByText("見学で聞くこと")).toBeInTheDocument();
@@ -533,12 +533,12 @@ describe("KarteView：わが家の下見プラン（036。はじめの名前は�
     expect(entry("古めの家で聞くこと")).not.toHaveTextContent("万円");
   });
 
-  it("バスのデータが未取得ならその旨を出す。gofreely の枠はそれでも出す（家からの行き方は gofreely で調べられるため）", async () => {
+  it("バスのデータが未取得ならその旨を出す。GoFreely の枠はそれでも出す（家からの行き方は GoFreely で調べられるため）", async () => {
     localStorage.setItem("dearlife:shitami-memo:igara", '["bus-to-town"]');
     await open("d=igara&k=1&h=new&c=0");
     const bus = within(entry("バスで街へ行って帰る"));
     expect(bus.getByText(/データ未取得/)).toBeInTheDocument();
-    expect(bus.getByRole("link", { name: /gofreely で行き方を調べる/ })).toBeInTheDocument();
+    expect(bus.getByRole("link", { name: /GoFreely で行き方を調べる/ })).toBeInTheDocument();
   });
 
   it("読み直しても残り、地区を変えると別の地区のメモになり、メモから外せる", async () => {

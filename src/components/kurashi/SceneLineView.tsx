@@ -6,7 +6,7 @@ import type { TransitRef } from "@/lib/scenes/placeholders";
 import type { SceneLine } from "@/lib/scenes/render";
 
 // 場面の文1つの見せ方（要件 6.4）。データ・地区の情報・想定で印を変える。ピンのシート（PinSheetContent）で使う。
-// いつの時刻表か（とバスなら gofreely の枠）は、バス・電車それぞれ最初の文にだけ添える。
+// いつの時刻表か（とバスなら GoFreely の枠）は、バス・電車それぞれ最初の文にだけ添える。
 // 添える文の position を返す
 export function timetableNotePositions(lines: readonly SceneLine[]): ReadonlySet<number> {
   const firstOf = new Map<TransitRef["mode"], number>();

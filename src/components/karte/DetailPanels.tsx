@@ -412,7 +412,7 @@ function transportContent(tabId: string, district: DistrictData, noCar: boolean)
     };
   }
   // 冬のおでかけ：バス停の名前と時刻は出さず、地区のバス停のうち行き先へ乗りかえなしで行けるバス停の数を出す（036。2026-11-11 まさゆきさん）。
-  // 家の近くのバス停からの便は gofreely で調べてもらう
+  // 家の近くのバス停からの便は GoFreely で調べてもらう
   const outing = district.busOuting;
   return {
     picture: "detail-bus-winter",

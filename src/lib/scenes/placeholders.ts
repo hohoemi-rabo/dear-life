@@ -18,7 +18,7 @@ export type SceneTopic =
   | "trainOuting"
   | "winterRoads";
 
-// 冬・車0台のおでかけの文は、いつの時刻表かを添え、バスなら gofreely の枠（1.1）を出せるよう、おでかけそのものも返す
+// 冬・車0台のおでかけの文は、いつの時刻表かを添え、バスなら GoFreely の枠（1.1）を出せるよう、おでかけそのものも返す
 export type TransitRef = { mode: "bus"; outing: BusOuting } | { mode: "train"; outing: Outing };
 
 export type PlaceholderValue =

@@ -3,6 +3,7 @@
 import { COMPARE_METRIC_KEYS, type CompareMetricKey } from "../compare-city/metrics.ts";
 import type { Database } from "../supabase/database.types.ts";
 import type { DistrictId } from "../town-district/resolve.ts";
+import { displaySchoolName } from "./school-name.ts";
 
 type Enums = Database["public"]["Enums"];
 
@@ -659,15 +660,15 @@ function toDistrict(raw: RawDistrict, findSource: SourceLookup, today: string): 
     name: raw.name,
     areaDescription: raw.area_description,
     market,
-    elementarySchoolDistricts: listState(raw.elementary_school_districts, findSource, (item) => item.school_name),
-    juniorHighSchoolDistricts: listState(raw.junior_high_school_districts, findSource, (item) => item.school_name),
+    elementarySchoolDistricts: listState(raw.elementary_school_districts, findSource, (item) => displaySchoolName(item.school_name)),
+    juniorHighSchoolDistricts: listState(raw.junior_high_school_districts, findSource, (item) => displaySchoolName(item.school_name)),
     schoolZones:
       raw.school_zones === undefined
         ? { status: "unavailable" }
         : listState(raw.school_zones, findSource, (item) => ({
             townName: item.town_name,
-            elementarySchools: item.elementary_schools,
-            juniorHighSchools: item.junior_high_schools,
+            elementarySchools: item.elementary_schools.map(displaySchoolName),
+            juniorHighSchools: item.junior_high_schools.map(displaySchoolName),
             isPartial: item.is_partial,
           })),
     schools: listState(raw.facilities.schools, findSource, toFacility),

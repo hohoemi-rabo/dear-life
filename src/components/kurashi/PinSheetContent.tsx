@@ -43,7 +43,7 @@ export function PinSheetContent({
   compact?: boolean;
 }) {
   const sourceNumbers = new Map(sheet.sources.map(({ source }, index) => [source.id, index + 1]));
-  // バス・電車の文には、いつの時刻表かと gofreely へのリンクを添える（冬・車0台。場面の文と同じ）
+  // バス・電車の文には、いつの時刻表かと GoFreely へのリンクを添える（冬・車0台。場面の文と同じ）
   const timetableNoteAt = timetableNotePositions(sheet.lines);
   const shitamiItem = shitamiItemForPin(sheet.id, conditions);
   return (
