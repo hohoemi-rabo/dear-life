@@ -43,6 +43,9 @@ export function KurabePrintButton({ conditions, cityParam }: { conditions: Condi
   );
 }
 
+// 重ねた枠線（border-collapse）は表の幅から半分はみ出し、紙の余白で切れて右端の線が欠けるので、1px だけ狭くする（061）
+const PRINT_TABLE_WIDTH = "w-[calc(100%-1px)]";
+
 function KurabePrintDocument({ conditions, topics, cityParam }: { conditions: Conditions; topics: readonly CompareTab[]; cityParam: string | null }) {
   return (
     <ScreenDataBoundary fallback={null}>
@@ -71,7 +74,7 @@ function TopicPrint({ content, conditions }: { content: CompareTopicContent; con
         <h2 className="text-xl font-extrabold">{content.title}</h2>
         <p className="text-sm text-ink-muted">{content.lead}</p>
       </div>
-      <table className="w-full table-fixed break-inside-avoid border-collapse border border-line text-left text-sm">
+      <table className={`${PRINT_TABLE_WIDTH} table-fixed break-inside-avoid border-collapse border border-line text-left text-sm`}>
         <caption className="sr-only">{content.title}を4地区で並べた表</caption>
         <colgroup>
           <col className="w-[20%]" />
@@ -137,7 +140,7 @@ function CityPrint({ conditions, cityParam }: { conditions: Conditions; cityPara
         <KurabeIcon name="building" className="size-6 text-primary" />
         <h2 className="text-xl font-extrabold">いまの街と、くらべる</h2>
       </div>
-      <table className="w-full table-fixed border-collapse border border-line text-left text-sm">
+      <table className={`${PRINT_TABLE_WIDTH} table-fixed border-collapse border border-line text-left text-sm`}>
         <caption className="sr-only">いまの街と飯田を並べた表</caption>
         <colgroup>
           <col className="w-[34%]" />
