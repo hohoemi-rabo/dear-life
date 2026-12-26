@@ -59,22 +59,21 @@ export function findIida(data: ScreenData): CompareCity | null {
   return data.compareCities.find((city) => city.id === IIDA_CITY_ID) ?? null;
 }
 
-// 行は 雨・風・雪 → 水害の被害 → 人口 → 住まい の順（見本どおり）
+// 行は 水害の被害 → 住まい → 雨・風・雪 → 人口 の順（061。2026-12-26 まさゆきさん。041 の見本の順から変えた）。
+// 画面・印刷・注意書き・出典は、どれもこの順にそろえる
 export function cityCompareGroups(city: CompareCity | null, iida: CompareCity | null, district: DistrictData | null): readonly CityCompareGroup[] {
-  const metricGroups = (["weather", "flood", "population"] as const).map(
-    (group): CityCompareGroup => ({
-      id: group,
-      title: GROUP_TITLES[group],
-      rows: COMPARE_METRICS.filter((metric) => metric.group === group).map((metric) => ({
-        kind: "metric",
-        key: metric.key,
-        label: metric.label,
-        unit: metric.unit,
-        city: city?.metrics[metric.key] ?? UNAVAILABLE,
-        iida: iida?.metrics[metric.key] ?? UNAVAILABLE,
-      })),
-    }),
-  );
+  const metricGroup = (group: CompareMetricGroup): CityCompareGroup => ({
+    id: group,
+    title: GROUP_TITLES[group],
+    rows: COMPARE_METRICS.filter((metric) => metric.group === group).map((metric) => ({
+      kind: "metric",
+      key: metric.key,
+      label: metric.label,
+      unit: metric.unit,
+      city: city?.metrics[metric.key] ?? UNAVAILABLE,
+      iida: iida?.metrics[metric.key] ?? UNAVAILABLE,
+    })),
+  });
   const housing: CityCompareGroup = {
     id: "housing",
     title: "住まい",
@@ -86,7 +85,7 @@ export function cityCompareGroups(city: CompareCity | null, iida: CompareCity | 
       district: district ? district.market[category] : null,
     })),
   };
-  return [...metricGroups, housing];
+  return [metricGroup("flood"), housing, metricGroup("weather"), metricGroup("population")];
 }
 
 // 値の数字。整数はそのまま、小数は1桁まで（降水量 1598.2 mm・割合 11.4%）

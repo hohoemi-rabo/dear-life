@@ -45,15 +45,15 @@ type Props = {
 
 export const GROUP_SUBTITLES: Partial<Record<CityCompareGroup["id"], string>> = { weather: "気象庁 平年値（1991〜2020年）" };
 
-// 表の下の注意書き（画面と印刷で同じ）。水害は対象期間を後ろに足し、飯田市が記録なしならその一文も足す（051）
+// 表の下の注意書き（画面と印刷で同じ）。並びは表のまとまりの順（061）。水害は対象期間を後ろに足し、飯田市が記録なしならその一文も足す（051）
 export function cityNotices(groups: readonly CityCompareGroup[]): string[] {
   const flood = floodPeriod(groups);
   const noRecord = iidaFloodNoRecordNotice(iidaFloodState(groups));
   return [
-    NOTICES.compareWeather,
     (flood ? `${NOTICES.compareFlood}対象期間：${flood}。` : NOTICES.compareFlood) + (noRecord ?? ""),
     NOTICES.compareHousing,
     NOTICES.market,
+    NOTICES.compareWeather,
     NOTICES.compareNotJudgement,
   ];
 }

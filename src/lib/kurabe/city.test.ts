@@ -11,25 +11,25 @@ const JMA = sourceFixture("jma_climate_normals", { publisher: "気象庁" });
 const FLOOD = sourceFixture("mlit_flood_statistics", { publisher: "国土交通省" });
 
 describe("いまの街と（041）の表の中身", () => {
-  it("雨・風・雪 → 水害の被害 → 人口 → 住まい の順。住まいだけ飯田側は選んだ地区の相場", () => {
+  it("水害の被害 → 住まい → 雨・風・雪 → 人口 の順。住まいだけ飯田側は選んだ地区の相場", () => {
     const data = screenDataFixture({ kanae: { market: { land: marketFixture(24000, 96), house_built_within_20y: { status: "unavailable" }, house_built_over_20y: { status: "unavailable" } } } });
     const tokyo = compareCityFixture("tokyo", { market: { land: marketFixture(520000, 3500) } });
     const groups = cityCompareGroups(tokyo, findIida(data), data.districts.kanae);
     expect(groups.map((group) => [group.title, group.rows.map((row) => row.label)])).toEqual([
-      ["雨・風・雪", ["1年の降水量", "日降水量30mm以上の日数", "日最大風速10m/s以上の日数", "最深積雪"]],
       ["水害の被害", ["住まいや店の水害被害額（1人・1年あたり）"]],
-      ["人口", ["人口密度", "15歳未満の割合"]],
       ["住まい", ["土地（宅地）の m² 単価", "中古戸建て（築20年以内）", "中古戸建て（築21年以上）"]],
+      ["雨・風・雪", ["1年の降水量", "日降水量30mm以上の日数", "日最大風速10m/s以上の日数", "最深積雪"]],
+      ["人口", ["人口密度", "15歳未満の割合"]],
     ]);
-    const land = groups[3].rows[0];
+    const land = groups[1].rows[0];
     expect(land).toMatchObject({ kind: "market", city: { value: { median: 520000 } }, district: { value: { median: 24000 } } });
     // 値のない指標は「データ未取得」
-    expect(groups[0].rows[0]).toMatchObject({ city: { status: "unavailable" }, iida: { status: "unavailable" } });
+    expect(groups[2].rows[0]).toMatchObject({ city: { status: "unavailable" }, iida: { status: "unavailable" } });
   });
 
   it("地区を選んでいなければ、住まいの飯田側は null（地区を選ぶと出ます）。都市がなければ全部データ未取得", () => {
     const groups = cityCompareGroups(null, null, null);
-    expect(groups[3].rows.every((row) => row.kind === "market" && row.district === null && row.city.status === "unavailable")).toBe(true);
+    expect(groups[1].rows.every((row) => row.kind === "market" && row.district === null && row.city.status === "unavailable")).toBe(true);
   });
 
   it("比べる都市の選択肢に飯田市は入らない", () => {
@@ -49,9 +49,9 @@ describe("いまの街と（041）の表の中身", () => {
     });
     const groups = cityCompareGroups(city, iida, null);
     expect(cityCompareSources(groups).map(({ source, period, checkedOn }) => [source.id, period, checkedOn])).toEqual([
-      ["jma_climate_normals", "1991〜2020年", "2026-11-16"],
       ["mlit_flood_statistics", "2014〜2023年", "2026-11-14"],
       [MARKET_SOURCE.id, "2021年第1四半期〜2026年第1四半期", undefined],
+      ["jma_climate_normals", "1991〜2020年", "2026-11-16"],
     ]);
     expect(floodPeriod(groups)).toBe("2014〜2023年");
     expect(floodPeriod(cityCompareGroups(null, null, null))).toBeNull();
@@ -90,10 +90,20 @@ describe("飯田市の水害被害額が 0 のとき（051）", () => {
     expect(iidaFloodNoRecordNotice(flood(17))).toBeNull();
   });
 
+  it("注意書きも表のまとまりの順（061）", () => {
+    expect(cityNotices(cityCompareGroups(null, null, null))).toEqual([
+      NOTICES.compareFlood,
+      NOTICES.compareHousing,
+      NOTICES.market,
+      NOTICES.compareWeather,
+      NOTICES.compareNotJudgement,
+    ]);
+  });
+
   it("注意書きは対象期間のあとに記録なしの一文を足す。飯田に値があれば足さない", () => {
     const tokyo = compareCityFixture("tokyo", { metrics: { flood_damage_per_person: flood(317) } });
     const floodNotice = (iidaValue: number) =>
-      cityNotices(cityCompareGroups(tokyo, compareCityFixture("iida", { metrics: { flood_damage_per_person: flood(iidaValue) } }), null))[1];
+      cityNotices(cityCompareGroups(tokyo, compareCityFixture("iida", { metrics: { flood_damage_per_person: flood(iidaValue) } }), null))[0];
     expect(floodNotice(0)).toBe(`${NOTICES.compareFlood}対象期間：2014〜2023年。${NO_RECORD}`);
     expect(floodNotice(1200)).toBe(`${NOTICES.compareFlood}対象期間：2014〜2023年。`);
   });
