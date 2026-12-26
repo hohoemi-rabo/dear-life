@@ -27,7 +27,12 @@
       "simple": { "limit": 3, "period": 60 }
     }
   ],
+  // 呼び出しごとの記録（invocation_logs）には、お問い合わせを送った人の IP アドレスが入り7日残るので切る（058）。
+  // console.error で書くエラーの記録は残る
   "observability": {
-    "enabled": true
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    }
   }
 }

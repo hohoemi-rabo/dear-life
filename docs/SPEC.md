@@ -651,7 +651,7 @@ slug は `housing` `childcare` `transport` `disaster` `population` `public-facil
 | データ | Supabase（Tokyo）。画面は publishable key だけ |
 | 秘密情報 | `SUPABASE_SERVICE_ROLE_KEY`・`REINFOLIB_API_KEY`・`DISCORD_WEBHOOK_URL` は Worker の Secret。画面に埋め込むのは Supabase の URL・publishable key と Google Maps のキー・Map ID だけ |
 | セキュリティヘッダー | CSP などの設定はない |
-| アクセス解析 | Cloudflare Web Analytics（`dearlife-iida.com` だけ。Cloudflare の設定で入り、コードにはない）。Worker のログには `/api/*` だけが残る |
+| アクセス解析 | Cloudflare Web Analytics（`dearlife-iida.com` だけ。Cloudflare の設定で入り、コードにはない）。Worker のログにはエラーだけを残し、呼び出しごとの記録（IP アドレスが入る）は切ってある |
 | テスト | Vitest + Testing Library（jsdom）、テストファイル107・テスト1,119（2026-11-24）。マイグレーションは PGlite に当てて権限を確かめる。E2E テストはなく、実機の確認はチケットに手で記録 |
 | 依存関係 | Next.js 15.5.29（中の PostCSS は `overrides` で 8.5 系）。`npm audit` 0件（025。2026-11-20）。Next.js 16 へは公開のあとに別に上げる |
 | 表示の速さ | ふつうの4G（9Mbps・CPU 4倍遅く）で くらし約1.7秒・カルテ約2.5秒。遅い4G（1.6Mbps）では約9秒（要るファイル約1.1MB で回線の太さで決まる）。くらしの風景の絵はデータを待たずに読み始め、カルテの下の帯が動かないようにした（025）。First Load JS は `/erabu` 170 kB・`/karte` 177 kB（044） |
