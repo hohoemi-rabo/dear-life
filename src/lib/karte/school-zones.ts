@@ -45,7 +45,7 @@ function zoneKind(zone: TownSchoolZone): SchoolZoneKind {
 }
 
 // 学校の名前の書き方の違い（市の教育機関一覧は「旭ヶ丘」、規則の別表は「旭ケ丘」）を、比べるときだけそろえる。
-// 画面に出す名前は、読むときに displaySchoolName（src/lib/data/school-name.ts、062）で「旭ヶ丘」にしてある
+// 画面に出す名前は、読むときに displaySchoolName（src/lib/data/school-name.ts、062）で「旭ヶ丘」「緑ヶ丘」にしてある
 function schoolKey(name: string): string {
   return name.normalize("NFKC").replace(/[ヶヵ]/g, "ケ");
 }
