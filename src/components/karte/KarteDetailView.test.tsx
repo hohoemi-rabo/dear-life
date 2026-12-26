@@ -3,43 +3,12 @@ import type { KarteCard } from "@/lib/conditions/labels";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { EvacuationSite, ScreenData } from "@/lib/data/screen-data";
 import { NOTICES } from "@/lib/notices";
+import { url } from "@/test/fake-navigation";
 import { KANAE, karteScreenData } from "@/test/karte-fixture";
 import { availableFixture, compareCityFixture, compareMetricFixture, screenDataFixture, sourceFixture } from "@/test/screen-data-fixture";
 import { KarteDetailView } from "./KarteDetailView";
 
-// URL を持つだけの小さなルーター。replace で URL を書きかえ、useSearchParams を読み直させる
-const url = vi.hoisted(() => {
-  let query = "";
-  const listeners = new Set<() => void>();
-  return {
-    get query() {
-      return query;
-    },
-    set(next: string) {
-      query = next.includes("?") ? next.slice(next.indexOf("?") + 1) : "";
-      for (const listener of listeners) listener();
-    },
-    subscribe(listener: () => void) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-  };
-});
-
-vi.mock("next/navigation", async () => {
-  const { useMemo, useSyncExternalStore } = await import("react");
-  return {
-    usePathname: () => "/karte/housing",
-    useRouter: () => ({
-      push: (href: string) => url.set(href),
-      replace: (href: string) => url.set(href),
-    }),
-    useSearchParams: () => {
-      const query = useSyncExternalStore(url.subscribe, () => url.query);
-      return useMemo(() => new URLSearchParams(query), [query]);
-    },
-  };
-});
+vi.mock("next/navigation", async () => (await import("@/test/fake-navigation")).nextNavigation);
 
 let screenData: ScreenData;
 const EVACUATION = sourceFixture("iida_evacuation", { name: "指定緊急避難場所一覧", publisher: "飯田市", checkedOn: "2026-10-26", fetchedOn: null });

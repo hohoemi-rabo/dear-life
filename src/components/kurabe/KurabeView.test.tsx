@@ -12,38 +12,10 @@ import {
   sourceFixture,
   tenureFixture,
 } from "@/test/screen-data-fixture";
+import { url } from "@/test/fake-navigation";
 import { KurabeView } from "./KurabeView";
 
-// URL を持つだけの小さなルーター。replace で URL を書きかえ、useSearchParams を読み直させる
-const url = vi.hoisted(() => {
-  let query = "";
-  const listeners = new Set<() => void>();
-  return {
-    get query() {
-      return query;
-    },
-    set(next: string) {
-      query = next.includes("?") ? next.slice(next.indexOf("?") + 1) : "";
-      for (const listener of listeners) listener();
-    },
-    subscribe(listener: () => void) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-  };
-});
-
-vi.mock("next/navigation", async () => {
-  const { useMemo, useSyncExternalStore } = await import("react");
-  return {
-    usePathname: () => "/kurabe",
-    useRouter: () => ({ push: (href: string) => url.set(href), replace: (href: string) => url.set(href) }),
-    useSearchParams: () => {
-      const query = useSyncExternalStore(url.subscribe, () => url.query);
-      return useMemo(() => new URLSearchParams(query), [query]);
-    },
-  };
-});
+vi.mock("next/navigation", async () => (await import("@/test/fake-navigation")).nextNavigation);
 
 let screenData: ScreenData;
 vi.mock("@/lib/data/load-screen-data", () => ({ loadScreenData: () => Promise.resolve(screenData) }));

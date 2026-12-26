@@ -6,39 +6,11 @@ import { MAP_POINT_KINDS } from "@/lib/map/map-data";
 import { NOTICES } from "@/lib/notices";
 import { GOOGLE_MAPS_CREDIT } from "@/lib/credits";
 import type { DistrictId } from "@/lib/town-district/resolve";
+import { url } from "@/test/fake-navigation";
 import { sourceFixture } from "@/test/screen-data-fixture";
 import { ChizuView, TILTED_MOBILE_NOTE } from "./ChizuView";
 
-// URL を持つだけの小さなルーター。replace で URL を書きかえ、useSearchParams を読み直させる
-const url = vi.hoisted(() => {
-  let query = "";
-  const listeners = new Set<() => void>();
-  return {
-    get query() {
-      return query;
-    },
-    set(next: string) {
-      query = next.includes("?") ? next.slice(next.indexOf("?") + 1) : "";
-      for (const listener of listeners) listener();
-    },
-    subscribe(listener: () => void) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-  };
-});
-
-vi.mock("next/navigation", async () => {
-  const { useMemo, useSyncExternalStore } = await import("react");
-  return {
-    usePathname: () => "/chizu",
-    useRouter: () => ({ push: (href: string) => url.set(href), replace: (href: string) => url.set(href) }),
-    useSearchParams: () => {
-      const query = useSyncExternalStore(url.subscribe, () => url.query);
-      return useMemo(() => new URLSearchParams(query), [query]);
-    },
-  };
-});
+vi.mock("next/navigation", async () => (await import("@/test/fake-navigation")).nextNavigation);
 
 // use() に渡すので、本物と同じく毎回同じ Promise を返す
 let mapData: Promise<MapData>;

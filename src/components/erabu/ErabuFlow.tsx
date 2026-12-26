@@ -17,8 +17,8 @@ import { BottomActionBar } from "@/components/ui/BottomActionBar";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { CAR_LABELS, DISTRICT_NAMES, familyLabel, HOUSING_LABELS, KARTE_CARD_LABELS, PRIORITIES } from "@/lib/conditions/labels";
 import { hasNoCar, type Conditions } from "@/lib/conditions/model";
-import { conditionsHref, writeConditions } from "@/lib/conditions/url";
-import { useConditions } from "@/lib/conditions/useConditions";
+import { conditionsHref } from "@/lib/conditions/url";
+import { updatedConditionParams, useConditions } from "@/lib/conditions/useConditions";
 import {
   canProceed,
   isAtOrAfter,
@@ -41,7 +41,7 @@ import { CAR_STAGES, QuestionBody } from "./QuestionBody";
 
 // 01 えらぶ（F-01・F-10）。質問に1つずつ答え、選ぶたびに返事を出す。
 // 条件も今の質問も URL パラメータに持つ（F-02）。useSearchParams を使うので <Suspense> の中で使う。
-// 選び直しは router.replace（履歴を増やさない）、質問の移動は router.push（ブラウザの「戻る」で前の質問に戻れる）
+// 選び直しは履歴を増やさずすぐ URL に入れる（useConditions）、質問の移動は router.push（ブラウザの「戻る」で前の質問に戻れる）
 export function ErabuFlow() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -52,8 +52,9 @@ export function ErabuFlow() {
   const previous = previousQuestion(current);
   const next = nextQuestion(current);
 
+  // 選んですぐ押しても選んだものを落とさないよう、描画したときの条件ではなく最新の URL の条件を持って進む（057）
   const goTo = (id: QuestionId, update: Partial<Conditions> = {}) => {
-    const params = writeConditions({ ...conditions, ...update }, searchParams);
+    const params = updatedConditionParams(update);
     params.set(QUESTION_PARAM, id);
     router.push(`${pathname}?${params.toString()}`);
   };

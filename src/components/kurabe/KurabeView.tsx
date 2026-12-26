@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { DataSourceNote } from "@/components/data/DataSourceNote";
 import { DataStateLegend } from "@/components/data/DataStateMessage";
 import { ScreenDataBoundary, useScreenData } from "@/components/data/ScreenDataBoundary";
@@ -33,7 +33,8 @@ import {
 import { parseSeason, SEASON_PARAM } from "@/lib/kurashi/season";
 import { mascotMotion } from "@/lib/mascot/spots";
 import { mapHref } from "@/lib/map/links";
-import { ERABU_PATH, KURABE_PATH } from "@/lib/site";
+import { latestSearchParams, replaceSearchParams } from "@/lib/navigation/search-params";
+import { ERABU_PATH } from "@/lib/site";
 import type { DistrictId } from "@/lib/town-district/resolve";
 import { CompareBySection, CompareTable } from "./CompareLayouts";
 import { CompareTopicView } from "./CompareTopicView";
@@ -47,25 +48,28 @@ import { KurabePrintButton } from "./KurabePrint";
 export function KurabeView() {
   const { conditions } = useConditions();
   const searchParams = useSearchParams();
-  const router = useRouter();
   const view = parseCompareView(searchParams.get(COMPARE_VIEW_PARAM));
   const hrefFor = (next: CompareView) => compareViewHref(searchParams, next);
   // タブを変えても履歴は増やさず、位置もそのまま（くらしの季節と同じ）
-  const selectTopic = (topic: CompareTab) => router.replace(hrefFor(topic), { scroll: false });
+  const selectTopic = (topic: CompareTab) => {
+    const params = latestSearchParams();
+    params.set(COMPARE_VIEW_PARAM, topic);
+    replaceSearchParams(params);
+  };
   const target = parseCompareTarget(searchParams.get(COMPARE_TARGET_PARAM), conditions.district);
   // null は比較相手の指定を外す（既定の相手に戻す）
   const selectTarget = (next: CompareTarget | null) => {
-    const params = new URLSearchParams(searchParams);
+    const params = latestSearchParams();
     if (next === null) params.delete(COMPARE_TARGET_PARAM);
     else params.set(COMPARE_TARGET_PARAM, next);
-    router.replace(`${KURABE_PATH}?${params.toString()}`, { scroll: false });
+    replaceSearchParams(params);
   };
   // いまの街と（041）で比べる都市
   const cityParam = searchParams.get(COMPARE_CITY_PARAM);
   const selectCity = (cityId: string) => {
-    const params = new URLSearchParams(searchParams);
+    const params = latestSearchParams();
     params.set(COMPARE_CITY_PARAM, cityId);
-    router.replace(`${KURABE_PATH}?${params.toString()}`, { scroll: false });
+    replaceSearchParams(params);
   };
   const mascot = mascotMotion(conditions.district, parseSeason(searchParams.get(SEASON_PARAM)));
   const viewSwitch = (className: string) =>

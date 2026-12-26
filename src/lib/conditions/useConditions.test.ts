@@ -1,35 +1,37 @@
 import { act, renderHook } from "@testing-library/react";
-import { usePathname, useRouter, useSearchParams, type ReadonlyURLSearchParams } from "next/navigation";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { url } from "@/test/fake-navigation";
 import { useConditions } from "./useConditions";
 
-vi.mock("next/navigation", () => ({ usePathname: vi.fn(), useRouter: vi.fn(), useSearchParams: vi.fn() }));
-
-const replace = vi.fn();
-
-function withQuery(query: string) {
-  vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams(query) as unknown as ReadonlyURLSearchParams);
-}
+vi.mock("next/navigation", async () => (await import("@/test/fake-navigation")).nextNavigation);
 
 describe("useConditions", () => {
-  beforeEach(() => {
-    replace.mockReset();
-    vi.mocked(usePathname).mockReturnValue("/kurashi");
-    vi.mocked(useRouter).mockReturnValue({ replace } as unknown as ReturnType<typeof useRouter>);
-  });
-
   it("URL パラメータから条件を読む", () => {
-    withQuery("d=kanae&k=0&c=0");
+    url.set("/kurashi?d=kanae&k=0&c=0");
     const { result } = renderHook(() => useConditions());
     expect(result.current.conditions).toMatchObject({ district: "kanae", adults: 2, children: 0, car: 0 });
   });
 
   it("書きかえは履歴を増やさず URL を置きかえ、条件以外のパラメータは残す", () => {
-    withQuery("s=冬&d=kanae&a=2&k=1&h=new");
+    url.set("/kurashi?s=winter&d=kanae&a=2&k=1&h=new");
     const { result } = renderHook(() => useConditions());
+    const entries = window.history.length;
     act(() => result.current.setConditions({ housing: "old", car: 0 }));
-    expect(replace).toHaveBeenCalledWith(`/kurashi?${new URLSearchParams("s=冬&d=kanae&a=2&k=1&h=old&c=0")}`, {
-      scroll: false,
+    expect(window.location.pathname).toBe("/kurashi");
+    expect(url.query).toBe("s=winter&d=kanae&a=2&k=1&h=old&c=0");
+    expect(window.history.length).toBe(entries);
+  });
+
+  // 057：描き直しの前に続けて呼ばれても、前の変更を消さない
+  it("続けて書きかえても、前の変更が残る", () => {
+    url.set("/kurashi?d=kanae&a=2&k=1&h=new");
+    const { result } = renderHook(() => useConditions());
+    act(() => {
+      result.current.setConditions({ housing: "rent" });
+      result.current.setConditions({ car: 0 });
+      result.current.setConditions((latest) => ({ children: latest.children + 1 }));
+      result.current.setConditions((latest) => ({ children: latest.children + 1 }));
     });
+    expect(result.current.conditions).toMatchObject({ district: "kanae", housing: "rent", car: 0, children: 3 });
   });
 });

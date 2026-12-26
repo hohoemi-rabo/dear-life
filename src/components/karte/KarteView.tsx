@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ChooseAgainLink, ConditionsPanel, ConditionsStrip } from "@/components/conditions/ConditionsPanel";
 import { ScreenDataBoundary } from "@/components/data/ScreenDataBoundary";
 import { FamilyRow } from "@/components/illust/FamilyRow";
@@ -14,7 +14,7 @@ import { ScreenSkeleton } from "@/components/ui/Skeleton";
 import { karteLayout } from "@/lib/conditions/karte-order";
 import { DISTRICT_NAMES } from "@/lib/conditions/labels";
 import type { Conditions } from "@/lib/conditions/model";
-import { conditionsHref } from "@/lib/conditions/url";
+import { conditionsHref, parseConditions } from "@/lib/conditions/url";
 import { useConditions } from "@/lib/conditions/useConditions";
 import { karteHeaderFor, propSrc, propSrcSet } from "@/lib/illust/assets";
 import { checkMemoItems } from "@/lib/karte/check-memo";
@@ -37,6 +37,7 @@ import type { MascotMotionId } from "@/lib/mascot/assets";
 import { MascotCompanion, MascotFigure } from "@/components/mascot/Mascot";
 import { singleMascotMotion } from "@/lib/mascot/single";
 import { mapHref } from "@/lib/map/links";
+import { latestSearchParams, replaceSearchParams } from "@/lib/navigation/search-params";
 import { ERABU_PATH } from "@/lib/site";
 import type { DistrictId } from "@/lib/town-district/resolve";
 import { CheckMemo } from "./CheckMemo";
@@ -151,22 +152,21 @@ function useKarteTab(priorities: readonly Priority[]): { tab: KarteTab; selectTa
   const router = useRouter();
   const tab = parseKarteTab(searchParams.get(KARTE_TAB_PARAM), priorities);
 
-  const selectTab = useCallback(
-    (next: KarteTab, hash = "") => {
-      const query = withKarteTab(searchParams, next, priorities).toString();
-      router.replace(`${query ? `${pathname}?${query}` : pathname}${hash}`, { scroll: false });
-    },
-    [pathname, priorities, router, searchParams],
-  );
+  const selectTab = (next: KarteTab) => {
+    const params = latestSearchParams();
+    replaceSearchParams(withKarteTab(params, next, parseConditions(params).priorities));
+  };
 
-  // 開いたときに一度だけ見る
+  // 開いたときに一度だけ見る。Next.js のルーターの準備が終わる前なので、ここだけは router.replace を使う
   const hashChecked = useRef(false);
   useEffect(() => {
     if (hashChecked.current) return;
     hashChecked.current = true;
     const card = karteTabFromHash(window.location.hash);
-    if (card !== null && card !== tab) selectTab(card, window.location.hash);
-  }, [selectTab, tab]);
+    if (card === null || card === tab) return;
+    const query = withKarteTab(searchParams, card, priorities).toString();
+    router.replace(`${pathname}?${query}${window.location.hash}`, { scroll: false });
+  }, [pathname, priorities, router, searchParams, tab]);
 
   return { tab, selectTab };
 }

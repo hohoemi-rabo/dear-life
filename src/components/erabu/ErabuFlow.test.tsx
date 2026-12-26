@@ -1,46 +1,11 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ScreenData } from "@/lib/data/screen-data";
+import { url } from "@/test/fake-navigation";
 import { availableFixture, marketFixture, rentFixture, screenDataFixture, sourceFixture, tenureFixture } from "@/test/screen-data-fixture";
 import { ErabuFlow } from "./ErabuFlow";
 
-// URL を持つだけの小さなルーター。push・replace で URL を書きかえ、useSearchParams を読み直させる
-const url = vi.hoisted(() => {
-  let query = "";
-  const listeners = new Set<() => void>();
-  return {
-    get query() {
-      return query;
-    },
-    set(next: string) {
-      query = next.includes("?") ? next.slice(next.indexOf("?") + 1) : "";
-      for (const listener of listeners) listener();
-    },
-    subscribe(listener: () => void) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    push: vi.fn<(href: string) => void>(),
-  };
-});
-
-vi.mock("next/navigation", async () => {
-  const { useMemo, useSyncExternalStore } = await import("react");
-  return {
-    usePathname: () => "/erabu",
-    useRouter: () => ({
-      push: (href: string) => {
-        url.push(href);
-        url.set(href);
-      },
-      replace: (href: string) => url.set(href),
-    }),
-    useSearchParams: () => {
-      const query = useSyncExternalStore(url.subscribe, () => url.query);
-      return useMemo(() => new URLSearchParams(query), [query]);
-    },
-  };
-});
+vi.mock("next/navigation", async () => (await import("@/test/fake-navigation")).nextNavigation);
 
 let screenData: ScreenData;
 vi.mock("@/lib/data/load-screen-data", () => ({ loadScreenData: () => Promise.resolve(screenData) }));
@@ -456,3 +421,70 @@ function expectStage(text: string) {
   expect(screen.getAllByText(text)).toHaveLength(2);
   expect(within(screen.getByRole("group", { name: /^わが家のプレビュー/ })).getByText(text)).toBeInTheDocument();
 }
+
+// 057：遅い通信（router.push・replace が終わらないあいだ）でも、続けて押したものが消えない
+describe("ErabuFlow：続けて押す", () => {
+  const ALL_PRIORITIES = ["子育て・学校", "住まい", "交通", "防災", "人口"];
+  const pressed = () => ALL_PRIORITIES.filter((name) => screen.getByRole("button", { name }).getAttribute("aria-pressed") === "true");
+
+  it("大切なこと5つを続けて押すと5つ選ばれ、もう一度押すと5つ外れる", async () => {
+    await open("q=priorities&d=kanae&a=2&k=1&h=new&c=1");
+    url.hold();
+    for (const name of ALL_PRIORITIES) await tap(name);
+    expect(pressed()).toEqual(ALL_PRIORITIES);
+    for (const name of ALL_PRIORITIES) await tap(name);
+    expect(pressed()).toEqual([]);
+    expect(params().has("p")).toBe(false);
+  });
+
+  it("画面が描き直される前に押しても、前に押したものが残る", async () => {
+    await open("q=priorities&d=kanae&a=2&k=1&h=new&c=1");
+    url.hold();
+    await act(async () => {
+      for (const name of ALL_PRIORITIES) fireEvent.click(screen.getByRole("button", { name }));
+    });
+    expect(pressed()).toEqual(ALL_PRIORITIES);
+  });
+
+  it("子どもの＋を続けて2回押すと2人増え、上限は超えない", async () => {
+    await open("q=family&d=kanae&a=2&k=1&h=new");
+    url.hold();
+    const plus = screen.getByRole("button", { name: "子どもを1人増やす" });
+    await act(async () => {
+      fireEvent.click(plus);
+      fireEvent.click(plus);
+    });
+    expect(params().get("k")).toBe("3");
+    await act(async () => {
+      for (let i = 0; i < 10; i += 1) fireEvent.click(plus);
+    });
+    expect(params().get("k")).toBe("8");
+  });
+
+  it("選んですぐ次へを押しても、選んだものを持って進む", async () => {
+    await open("q=housing&d=kanae&a=2&k=1&h=new");
+    url.hold();
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /^借りる/ }));
+      fireEvent.click(screen.getByRole("button", { name: /次へ/ }));
+    });
+    await act(async () => url.finish());
+    expect(params().get("q")).toBe("car");
+    expect(params().get("h")).toBe("rent");
+  });
+
+  it("ブラウザの「戻る」では、前の質問と、そこで最後に選んでいたものに戻る", async () => {
+    await open("q=housing&d=kanae&a=2&k=1&h=new");
+    await tap(/^借りる/);
+    await tap(/次へ/);
+    await tap("0台");
+    await act(async () => {
+      const moved = new Promise((resolve) => window.addEventListener("popstate", resolve, { once: true }));
+      window.history.back();
+      await moved;
+    });
+    expect(params().get("q")).toBe("housing");
+    expect(screen.getByRole("button", { name: /^借りる/ })).toHaveAttribute("aria-pressed", "true");
+    expect(params().has("c")).toBe(false);
+  });
+});

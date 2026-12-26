@@ -20,6 +20,7 @@ import {
   type SingleParent,
 } from "@/lib/conditions/labels";
 import { ADULTS_RANGE, CHILDREN_RANGE, type Conditions } from "@/lib/conditions/model";
+import type { ConditionsUpdate } from "@/lib/conditions/useConditions";
 import type { QuestionId } from "@/lib/erabu/questions";
 import {
   DISTRICT_PICTURES,
@@ -35,7 +36,7 @@ import {
 type Props = {
   question: QuestionId;
   conditions: Conditions;
-  onChange: (update: Partial<Conditions>) => void;
+  onChange: (update: ConditionsUpdate) => void;
   // PC で絵の右の細い列に置くとき（ErabuFlow の SIDE_LAYOUT_QUESTIONS）。スマホの見た目は変えない
   side?: boolean;
 };
@@ -171,8 +172,8 @@ function FamilyCounter({ conditions, onChange }: ChoiceProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="grid grid-cols-2 gap-3">
-        <Counter label="大人" value={conditions.adults} range={ADULTS_RANGE} onChange={(adults) => onChange({ adults })} />
-        <Counter label="子ども" value={conditions.children} range={CHILDREN_RANGE} onChange={(children) => onChange({ children })} />
+        <Counter label="大人" value={conditions.adults} range={ADULTS_RANGE} onStep={(step) => onChange(({ adults }) => ({ adults: stepCount(adults, step, ADULTS_RANGE) }))} />
+        <Counter label="子ども" value={conditions.children} range={CHILDREN_RANGE} onStep={(step) => onChange(({ children }) => ({ children: stepCount(children, step, CHILDREN_RANGE) }))} />
       </div>
       {conditions.adults === 1 && (
         <ParentChoice parent={conditions.parent} childCount={conditions.children} onChange={(parent) => onChange({ parent })} />
@@ -228,16 +229,24 @@ function ParentChoice({
   );
 }
 
+type CountRange = { min: number; max: number };
+
+// 続けて押したときは、ボタンが押せなくなる前に範囲を超えることがあるので、ここでも止める
+function stepCount(count: number, step: number, range: CountRange): number {
+  return Math.min(Math.max(count + step, range.min), range.max);
+}
+
 function Counter({
   label,
   value,
   range,
-  onChange,
+  onStep,
 }: {
   label: string;
   value: number;
-  range: { min: number; max: number };
-  onChange: (value: number) => void;
+  range: CountRange;
+  // 画面の人数ではなく最新の人数から数えるよう、増減だけを渡す（057）
+  onStep: (step: 1 | -1) => void;
 }) {
   const buttonClass =
     "flex size-11 shrink-0 items-center justify-center rounded-full text-2xl font-bold transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100";
@@ -250,7 +259,7 @@ function Counter({
           className={`${buttonClass} border border-line bg-surface text-ink hover:bg-kinari`}
           aria-label={`${label}を1人減らす`}
           disabled={value <= range.min}
-          onClick={() => onChange(value - 1)}
+          onClick={() => onStep(-1)}
         >
           −
         </button>
@@ -263,7 +272,7 @@ function Counter({
           className={`${buttonClass} bg-gold text-white hover:bg-gold-hover`}
           aria-label={`${label}を1人増やす`}
           disabled={value >= range.max}
-          onClick={() => onChange(value + 1)}
+          onClick={() => onStep(1)}
         >
           ＋
         </button>
@@ -375,11 +384,9 @@ function PriorityChoices({ conditions, onChange, side }: ChoiceProps & { side: b
                 selected={selected}
                 side={side}
                 onSelect={() =>
-                  onChange({
-                    priorities: selected
-                      ? conditions.priorities.filter((picked) => picked !== priority)
-                      : [...conditions.priorities, priority],
-                  })
+                  onChange(({ priorities }) => ({
+                    priorities: priorities.includes(priority) ? priorities.filter((picked) => picked !== priority) : [...priorities, priority],
+                  }))
                 }
               />
             </li>

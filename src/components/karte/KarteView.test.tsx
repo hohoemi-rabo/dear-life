@@ -4,43 +4,11 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ScreenData } from "@/lib/data/screen-data";
 import { NOTICES } from "@/lib/notices";
+import { url } from "@/test/fake-navigation";
 import { karteScreenData } from "@/test/karte-fixture";
 import { KarteView } from "./KarteView";
 
-// URL を持つだけの小さなルーター。replace で URL を書きかえ、useSearchParams を読み直させる
-const url = vi.hoisted(() => {
-  let query = "";
-  const listeners = new Set<() => void>();
-  return {
-    get query() {
-      return query;
-    },
-    set(next: string) {
-      const withoutHash = next.split("#")[0];
-      query = withoutHash.includes("?") ? withoutHash.slice(withoutHash.indexOf("?") + 1) : "";
-      for (const listener of listeners) listener();
-    },
-    subscribe(listener: () => void) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-  };
-});
-
-vi.mock("next/navigation", async () => {
-  const { useMemo, useSyncExternalStore } = await import("react");
-  return {
-    usePathname: () => "/karte",
-    useRouter: () => ({
-      push: (href: string) => url.set(href),
-      replace: (href: string) => url.set(href),
-    }),
-    useSearchParams: () => {
-      const query = useSyncExternalStore(url.subscribe, () => url.query);
-      return useMemo(() => new URLSearchParams(query), [query]);
-    },
-  };
-});
+vi.mock("next/navigation", async () => (await import("@/test/fake-navigation")).nextNavigation);
 
 let screenData: ScreenData;
 vi.mock("@/lib/data/load-screen-data", () => ({
@@ -208,14 +176,21 @@ describe("KarteView：タブ（048）", () => {
   });
 
   it("#karte-<項目> で来たら、その項目のタブに切りかえる", async () => {
-    window.location.hash = "#karte-transport";
-    try {
-      await open("d=kanae&a=2&k=0&c=1&h=new&p=disaster");
-      expect(selectedTab()).toBe("交通");
-      expect(shownCards()).toEqual(["transport"]);
-    } finally {
-      window.location.hash = "";
-    }
+    await open("d=kanae&a=2&k=0&c=1&h=new&p=disaster#karte-transport");
+    expect(selectedTab()).toBe("交通");
+    expect(shownCards()).toEqual(["transport"]);
+  });
+
+  // 057：通信が終わる前に続けて変えても、前の変更を消さない
+  it("地区を変えてすぐタブを押しても、変えた地区が残る", async () => {
+    await open("d=kanae&a=2&k=0&c=1&h=new");
+    url.hold();
+    await act(async () => {
+      fireEvent.change(screen.getByRole("combobox", { name: "地区" }), { target: { value: "igara" } });
+      fireEvent.click(screen.getByRole("tab", { name: "防災" }));
+    });
+    expect(selectedTab()).toBe("防災");
+    expect(new URLSearchParams(url.query).get("d")).toBe("igara");
   });
 });
 

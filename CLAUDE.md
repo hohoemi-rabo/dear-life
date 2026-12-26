@@ -104,6 +104,7 @@ npm run school-walk    # 国土地理院の建物と OpenStreetMap の道から�
 
 - `params` と `searchParams` は Promise。Server Component では `await params`、Client Component では React の `use(params)` で取り出す。型も `Promise<{ ... }>` で書く
 - **静的書き出しでは、ページの `searchParams` はビルド時に値がない**。選んだ条件（URLパラメータ、F-02）は Client Component で `useSearchParams()` を使って読む
+- 同じ画面のまま URL パラメータだけを変えるとき（条件・季節・タブなど）は、`router.replace` ではなく `src/lib/navigation/search-params.ts` を使う。`router.replace` は通信が終わるまで URL が変わらず、続けて押すと前の変更を消す（057）
 - `useSearchParams()` を使う Client Component は、必ず `<Suspense>` で囲む。囲まないと、いちばん近い Suspense 境界までがクライアント側の描画になる（境界がないとビルドエラーになる）。fallback には画面の骨組みを出す
 
 ### そのほか
