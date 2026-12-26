@@ -3,6 +3,7 @@
 import type { DataState, DistrictData, DistrictEvent, Facility, MarketCategory, ScreenData, SourceInfo } from "../data/screen-data.ts";
 import { formatJaDate, formatQuarterRange } from "../format.ts";
 import { trainTrips } from "../karte/train.ts";
+import { schoolWalkTimeSourceStates } from "../school-walk/sources.ts";
 
 // 見る項目のまとまり（地区くらべのタブ。028）。「一覧」はすべてを1つの表で見る
 export const COMPARE_TOPICS = ["housing", "school", "transport", "population", "events"] as const;
@@ -60,6 +61,8 @@ export function compareSources(data: ScreenData, topics: readonly CompareTopic[]
       // 通う学校（市の通学区域の規則の別表。039）
       add(district.schoolZones);
     }
+    // 小学校まで歩く時間（060）。通う学校の行のすぐ下に並べるので、出典も続けて出す
+    for (const state of schoolWalkTimeSourceStates(data.sources)) add(state);
   }
   for (const row of FACILITY_COUNT_ROWS) {
     if (!topics.includes(row.topic)) continue;

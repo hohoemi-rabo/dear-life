@@ -4,10 +4,10 @@ import { useState } from "react";
 import { DataStateMessage } from "@/components/data/DataStateMessage";
 import { usePrintMode } from "@/components/print/PrintMode";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { NOTICES } from "@/lib/notices";
 import { useSchoolWalk } from "@/lib/school-walk/useSchoolWalk";
 import {
   WALK_BANDS,
-  WALK_METERS_PER_MINUTE,
   formatWalkKilometers,
   lookupWalk,
   shortSchoolName,
@@ -58,10 +58,7 @@ function SchoolWalkBody({ schools, districtName }: { schools: readonly SchoolWal
       <WalkTimeMap schools={schools} point={printing ? null : point} onPoint={setPoint} interactive={!printing} />
       {!printing && <WalkResult point={point} schools={schools} />}
       <WalkLegend />
-      <NoticeBox
-        title="歩く時間は目安です"
-        body={`平らな道を子どもの足（1分に${WALK_METERS_PER_MINUTE}m）で歩いた目安です。坂道と信号待ちは入っていません。校区は国のデータの大まかな範囲で計算しています。`}
-      />
+      <NoticeBox title={NOTICES.schoolWalkTitle} body={NOTICES.schoolWalk} />
     </div>
   );
 }

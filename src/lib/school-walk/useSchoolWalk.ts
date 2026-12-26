@@ -26,3 +26,18 @@ export function useSchoolWalk(district: DistrictId): SchoolWalkState {
   if (data === null) return { status: failed ? "failed" : "loading" };
   return { status: "ready", schools: data.schools.filter((school) => school.district === district).sort((a, b) => a.medianMinutes - b.medianMinutes) };
 }
+
+// 読み終わったか（読めなかったときも true）。印刷を始めてよいかを決めるのに使う（060）
+export function useSchoolWalkSettled(): boolean {
+  const [settled, setSettled] = useState(() => loadedSchoolWalkData() !== null);
+  useEffect(() => {
+    let active = true;
+    const settle = () => active && setSettled(true);
+    // 読めなかったことの記録は、数字を出す useSchoolWalk の側でする
+    loadSchoolWalkData().then(settle, settle);
+    return () => {
+      active = false;
+    };
+  }, []);
+  return settled;
+}

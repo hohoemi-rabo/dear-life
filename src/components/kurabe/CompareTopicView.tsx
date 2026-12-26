@@ -167,8 +167,13 @@ function TopicPanel({
           <div className="flex items-center gap-3 rounded-button border border-line bg-surface px-3 py-2 lg:bg-transparent lg:px-4">
             <KurabeIcon name="info" className="size-7 text-primary" />
             <p className="text-sm">
-              {content.notices.map((notice, index) => (
-                <span key={notice} className={index === 0 ? "block" : "hidden lg:block"}>
+              {content.notices.map((notice) => (
+                <span key={notice} className="block">
+                  {notice}
+                </span>
+              ))}
+              {content.wideNotices?.map((notice) => (
+                <span key={notice} className="hidden lg:block">
                   {notice}
                 </span>
               ))}

@@ -5,6 +5,7 @@ import { PrintControl, type PrintOption } from "@/components/print/PrintControl"
 import { PrintBlock, PrintHeader, PrintSection } from "@/components/print/PrintParts";
 import type { Conditions } from "@/lib/conditions/model";
 import { conditionsHref } from "@/lib/conditions/url";
+import { useSchoolWalkSettled } from "@/lib/school-walk/useSchoolWalk";
 import { ERABU_PATH } from "@/lib/site";
 import { cityCompareGroups, compareCityOptions, findIida } from "@/lib/kurabe/city";
 import type { CompareTab } from "@/lib/kurabe/compare";
@@ -29,11 +30,14 @@ export function KurabePrintButton({ conditions, cityParam }: { conditions: Condi
     { id: "city", label: "いまの街と", icon: <KurabeIcon name="building" className="size-5 text-primary" /> },
   ];
   const all = options.map((option) => option.id);
+  // 紙に出す歩く時間（060）が届くまで、窓の「印刷する」を押せなくする（読めなかったときは「データ未取得」で印刷できる）
+  const documentReady = useSchoolWalkSettled();
   return (
     <PrintControl
       options={options}
       initial={all}
       shortcut={all}
+      documentReady={documentReady}
       renderDocument={(selected) => <KurabePrintDocument conditions={conditions} topics={selected} cityParam={cityParam} />}
     />
   );
@@ -105,7 +109,7 @@ function TopicPrint({ content, conditions }: { content: CompareTopicContent; con
           ))}
         </tbody>
       </table>
-      {content.notices.map((notice) => (
+      {[...content.notices, ...(content.wideNotices ?? [])].map((notice) => (
         <p key={notice} className="text-xs">
           ※{notice}
         </p>

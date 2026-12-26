@@ -64,7 +64,7 @@ export function CompareBySection({ districts, selected }: LayoutProps) {
           {section.rows.map((row) => (
             <RowStack key={row.id} row={row} districts={districts} selected={selected} size="compact" />
           ))}
-          {section.notice && <Notice>{section.notice}</Notice>}
+          {section.notices?.map((notice) => <Notice key={notice}>{notice}</Notice>)}
         </Card>
       ))}
     </div>
@@ -74,7 +74,7 @@ export function CompareBySection({ districts, selected }: LayoutProps) {
 // PC（lg 以上）の「すべての項目を一覧で見る」：項目を行、地区を列にした表。地区の並びは固定
 export function CompareTable({ districts, selected }: LayoutProps) {
   const cellClass = (id: DistrictId) => `px-3 py-3 align-top ${id === selected ? "bg-primary-soft" : ""}`;
-  const notices = COMPARE_SECTIONS.flatMap((section) => (section.notice ? [section.notice] : []));
+  const notices = COMPARE_SECTIONS.flatMap((section) => section.notices ?? []);
   return (
     <div className="hidden flex-col gap-3 lg:flex">
       <div className="overflow-x-auto rounded-card border border-line bg-surface shadow-card">

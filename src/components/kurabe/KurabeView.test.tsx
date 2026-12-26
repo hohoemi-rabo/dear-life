@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { DistrictData, ScreenData } from "@/lib/data/screen-data";
 import { NOTICES } from "@/lib/notices";
 import {
@@ -12,6 +12,7 @@ import {
   sourceFixture,
   tenureFixture,
 } from "@/test/screen-data-fixture";
+import { stubSchoolWalkFetch } from "@/test/school-walk-file";
 import { url } from "@/test/fake-navigation";
 import { KurabeView } from "./KurabeView";
 
@@ -70,7 +71,12 @@ const tableRow = (label: string) => within(screen.getByRole("table")).getByRole(
 const cells = (row: HTMLElement) => within(row).getAllByRole("cell").map((cell) => cell.textContent);
 
 beforeEach(() => {
+  stubSchoolWalkFetch();
   screenData = screenDataFixture({ kanae: KANAE, igara: { trainStations: { status: "none", source: STATIONS } } });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe("KurabeView：4地区を同じ項目で並べる（F-05）", () => {

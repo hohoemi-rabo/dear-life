@@ -15,6 +15,7 @@ import { NOTICES } from "@/lib/notices";
 
 import type { CompareTopic } from "@/lib/kurabe/compare";
 import type { KurabeIconName } from "./KurabeIcon";
+import { SchoolWalkCell } from "./SchoolWalkCell";
 
 // マスの大きさ。compact はすべての項目の一覧、large は PC のタブの表、pair はスマホのタブの中（見本。数字を大きく出す）
 export type CellSize = "compact" | "large" | "pair";
@@ -30,7 +31,7 @@ export type CompareRow = {
   short?: boolean;
   cell: (district: DistrictData, size: CellSize) => ReactNode;
 };
-export type CompareSection = { id: string; title: string; rows: readonly CompareRow[]; notice?: string };
+export type CompareSection = { id: string; title: string; rows: readonly CompareRow[]; notices?: readonly string[] };
 
 function stateCell<T>(state: DataState<T>, render: (value: T) => ReactNode): ReactNode {
   return state.status === "available" ? render(state.value) : <DataStateLabel state={state} />;
@@ -158,12 +159,23 @@ function schoolNames(summary: SchoolZoneSummary, pick: (summary: SchoolZoneSumma
   );
 }
 
+// 時間は screen_data ではなく別のファイル（053）から読むので、マスの部品の中で読む
+const SCHOOL_WALK_ROW: CompareRow = {
+  id: "school-walk",
+  label: "小学校まで歩く時間",
+  note: "家から、子どもが道を歩いたときの目安。",
+  unit: "目安",
+  cell: (district, size) => <SchoolWalkCell district={district} size={size} />,
+};
+const SCHOOL_WALK_NOTICE = `${NOTICES.schoolWalkTitle}。${NOTICES.schoolWalk}`;
+
 const SCHOOL_DISTRICT_ROWS: readonly CompareRow[] = [
   {
     id: "elementary",
     label: "通う小学校（学区）",
     cell: (district, size) => stateCell(districtSchoolZones(district), (summary) => schoolNames(summary, (s) => s.elementarySchools, size)),
   },
+  SCHOOL_WALK_ROW,
   {
     id: "junior-high",
     label: "通う中学校（学区）",
@@ -250,12 +262,12 @@ const EVENT_ROWS: readonly CompareRow[] = SEASONS.map((season) => ({
 
 // すべての項目の一覧（スマホ・PC）
 export const COMPARE_SECTIONS: readonly CompareSection[] = [
-  { id: "market", title: "住まいの相場", notice: NOTICES.market, rows: [...MARKET_ROWS, RENTER_ROW] },
-  { id: "school-districts", title: "主な学区", notice: NOTICES.schoolDistrict, rows: SCHOOL_DISTRICT_ROWS },
+  { id: "market", title: "住まいの相場", notices: [NOTICES.market], rows: [...MARKET_ROWS, RENTER_ROW] },
+  { id: "school-districts", title: "主な学区", notices: [NOTICES.schoolDistrict, SCHOOL_WALK_NOTICE], rows: SCHOOL_DISTRICT_ROWS },
   { id: "facilities", title: "施設の数", rows: FACILITY_ROWS },
   { id: "trains", title: "電車", rows: [TRAIN_ROW] },
   { id: "population", title: "人口", rows: POPULATION_ROWS },
-  { id: "events", title: "季節ごとの主な行事", notice: EVENTS_CREDIT, rows: EVENT_ROWS },
+  { id: "events", title: "季節ごとの主な行事", notices: [EVENTS_CREDIT], rows: EVENT_ROWS },
 ];
 
 // タブ（028 見本 docs/design/kurabe-pc.png）。一度に読む項目を絞る
@@ -271,6 +283,8 @@ export type CompareTopicContent = {
   leadMobile?: string;
   rows: readonly CompareRow[];
   notices: readonly string[];
+  // スマホの見本にはなく、PC と印刷だけに出す注意書き
+  wideNotices?: readonly string[];
   sourcesTitle: string;
   // 下の帯。次のタブへ案内する文（最後のタブは最初のタブへ）
   nextText: string;
@@ -285,7 +299,8 @@ export const COMPARE_TOPIC_CONTENTS: readonly CompareTopicContent[] = [
     lead: "過去の取引からみた参考値",
     leadMobile: "過去の取引の中央値",
     rows: [...MARKET_ROWS, RENTER_ROW],
-    notices: [NOTICES.market, NOTICES.marketFewCount],
+    notices: [NOTICES.market],
+    wideNotices: [NOTICES.marketFewCount],
     sourcesTitle: "出典・対象期間・集計方法",
     nextText: "次は、学校や交通も同じ4地区で比べられます。",
   },
@@ -296,7 +311,7 @@ export const COMPARE_TOPIC_CONTENTS: readonly CompareTopicContent[] = [
     title: "学校・子育て",
     lead: "学区と、学校・保育の数",
     rows: [...SCHOOL_DISTRICT_ROWS, ...FACILITY_ROWS.filter((row) => row.topic === "school")],
-    notices: [NOTICES.schoolDistrict],
+    notices: [NOTICES.schoolDistrict, SCHOOL_WALK_NOTICE],
     sourcesTitle: "出典・対象時点",
     nextText: "次は、交通や防災も同じ4地区で比べられます。",
   },
