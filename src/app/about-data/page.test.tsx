@@ -101,6 +101,15 @@ describe("データについて（022・F-08・7.3）", () => {
     expect(within(section("出典")).getByText(REINFOLIB_API_CREDIT)).toBeInTheDocument();
   });
 
+  // 058：実際の通信と保存に合わせる
+  it("条件は配信元に届くが保存しないこと、端末に残すもの、アクセス解析を使っていることを書く", async () => {
+    await open();
+    const service = section("このサービスについて");
+    expect(service).toHaveTextContent("アドレスと一緒に配信元のサーバーへ届きますが、サーバーに条件を保存する機能はありません。");
+    expect(service).toHaveTextContent("最後に見た画面とそのときの条件、「わが家の下見プラン」に入れた項目の種類（地区ごと）、ぽてりのエプロンの色を残します。");
+    expect(service).toHaveTextContent("アクセス解析（Cloudflare Web Analytics）を使っています。");
+  });
+
   it("相場の計算のしかた・出典・手でまとめた情報は、押すと開く欄にする（最初は閉じる。2026-11-19）", async () => {
     await open();
     for (const name of ["住まいの相場の計算のしかた", "出典", "手でまとめた情報"]) {

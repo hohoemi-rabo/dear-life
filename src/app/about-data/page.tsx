@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { SQUARE_METER } from "@/lib/format";
 import { ILLUSTRATION_NOTE, PERSONAL_SERVICE_NOTE, REINFOLIB_API_CREDIT } from "@/lib/credits";
 import { EXAMPLE_LAND_AREA } from "@/lib/karte/housing";
+import { MASCOT_NAME } from "@/lib/mascot/assets";
 import { NOTICES } from "@/lib/notices";
 import { CONTACT_PATH, TARGET_DISTRICTS_LABEL } from "@/lib/site";
 
@@ -42,8 +43,15 @@ export default function AboutDataPage() {
         <p className="font-bold">{PERSONAL_SERVICE_NOTE}</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>対象は飯田市の{TARGET_DISTRICTS_LABEL}の4地区だけです。点数やランキング、おすすめの地区は出しません。</li>
-          <li>会員登録はありません。選んだ条件はページのアドレス（URL）にだけ入り、サーバーには送りません。この端末には、最後に見た画面と、「わが家の下見プラン」に入れた項目の種類だけを残します（地区ごと。プランから外すか、ブラウザのサイトのデータを消すと消えます）。</li>
-          <li>アクセス解析（利用者の行動を記録するしくみ）は入れていません。</li>
+          <li>会員登録はありません。選んだ条件は、ページのアドレス（URL）に入ります。ページを開くときに、アドレスと一緒に配信元のサーバーへ届きますが、サーバーに条件を保存する機能はありません。</li>
+          <li>
+            この端末には、最後に見た画面とそのときの条件、「わが家の下見プラン」に入れた項目の種類（地区ごと）、{MASCOT_NAME}
+            のエプロンの色を残します。圏外でも見られるように、画面の部品と公開データも残します。ブラウザのサイトのデータを消すと、すべて消えます。
+          </li>
+          {/* 独自ドメインの側（Cloudflare の設定）で入っていて、コードにはない（058） */}
+          <li>
+            見られた回数などを知って改善するために、アクセス解析（Cloudflare Web Analytics）を使っています。見られた画面・どのサイトから来たか・端末やブラウザの種類・国・表示の速さなどをまとめて見るもので、個人を特定するためには使いません。
+          </li>
           <li>{ILLUSTRATION_NOTE}</li>
         </ul>
         <InstallGuide />
