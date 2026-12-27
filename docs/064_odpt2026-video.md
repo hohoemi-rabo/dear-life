@@ -73,6 +73,11 @@ GoFreely も別の作品として応募する。GoFreely の動画は GoFreely �
 - 元の録音は `media/narration/レコーディング*.m4a`。使う範囲と置く時刻は `timeline.ts` の `VOICE`、音の合成は `voice-odpt.sh`（音なしで書き出した映像に足す。ffmpeg-static を使う）
 - `~/dear-life-screenshots/2026-12-27-odpt-video/dear-life-odpt-draft4.mp4`（178.7秒・約42MB）
 
+## 下書き5：BGM（2026-12-27）
+
+- 曲は `media/narration/Kitchen_Table_Plans.mp3`（3分。ファイルの中に Google の C2PA の署名がある）。声のある所は小さく、字幕だけの所は少し大きくし、最後の4秒で消す。合成は `bgm-odpt.sh`（映像は作り直さない）
+- 最後の画面に「BGMも生成AIで作りました」と書いた。ちがうときは直す
+
 ## 作業のメモ
 
 - 録画は `rec/064/*.mjs`、変換は `rec/064/encode.sh`、台本と秒は `src/odpt/timeline.ts`、見た目は `src/odpt/Odpt.tsx`
@@ -93,6 +98,8 @@ GoFreely も別の作品として応募する。GoFreely の動画は GoFreely �
 - [×] 語りを録音する（まさゆきさん）（2026-12-27。最初と最後）
 - [×] 完成版を書き出す（3分以内）（2026-12-27。下書き3と同じもの。178.7秒・約41MB。`~/dear-life-screenshots/2026-12-27-odpt-video/DearLife_ODPT2026.mp4`）
 - [×] 声を入れた下書き4を確かめ、`DearLife_ODPT2026.mp4` を差しかえる（まさゆきさん）（2026-12-27 OK）
-- [ ] BGM を入れるか決める（まさゆきさん。声が終わったあとの約1分50秒が無音）
+- [×] BGM を入れるか決める（まさゆきさん）（2026-12-27：入れる。`Kitchen_Table_Plans.mp3`）
+- [ ] BGM 入りの下書き5を聞いて確かめ、よければ `DearLife_ODPT2026.mp4` を差しかえる（まさゆきさん）
+- [ ] BGM をどのサービスで作ったかと、その利用条件を確かめる（まさゆきさん）
 - [ ] ダウンロードできる場所に置き、ログインしていないブラウザで落とせるか確かめる（まさゆきさん）
 - [ ] 2027-01-11 23:59 までに応募フォームに URL を書いて応募する（まさゆきさん）
