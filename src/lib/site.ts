@@ -19,7 +19,10 @@ export const KURABE_PATH = "/kurabe";
 export const MAP_PATH = "/chizu";
 
 // 乗り継ぎを含めて実際の便を調べる別アプリ（まさゆきさん作。要件 1.1）
-export const GOFREELY_URL = "https://gofreely.rabo-hohoemi.workers.dev/";
+// 画面のリンクは目印（from=dearlife）を付ける。GoFreely のトップに「DearLife から来た方へ」と出る（065）。
+// 印刷では人が読んで打ち込むので、目印のない短いアドレスを出す
+export const GOFREELY_PRINT_URL = "https://gofreely-iida.com/";
+export const GOFREELY_LINK_URL = `${GOFREELY_PRINT_URL}?from=dearlife`;
 
 export type Step = {
   label: string;

@@ -18,7 +18,7 @@ import {
   STORES_CHECKED_ON,
   type ErrandGroup,
 } from "@/lib/karte/errands";
-import { GOFREELY_URL } from "@/lib/site";
+import { GOFREELY_LINK_URL } from "@/lib/site";
 import { tripsPerDayRange } from "@/lib/transit/bus-reach";
 import { DetailPicture } from "./DetailCard";
 
@@ -61,7 +61,7 @@ export function ErrandsHead({ district }: { district: DistrictData }) {
         </div>
       </div>
       <a
-        href={GOFREELY_URL}
+        href={GOFREELY_LINK_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex min-h-tap items-center gap-1 self-start font-bold text-primary underline underline-offset-4 hover:no-underline md:self-center print:hidden"

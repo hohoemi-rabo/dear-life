@@ -516,7 +516,7 @@ describe("KurashiView：上郷・冬の風景とピン（028）", () => {
     expect(sheet).not.toHaveTextContent("10:01");
     expect(within(sheet).getByText("2027年1月16日（土）の時刻表")).toBeInTheDocument();
     const gofreely = within(sheet).getByRole("region", { name: "家からの行き方は GoFreely で" });
-    expect(within(gofreely).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely.rabo-hohoemi.workers.dev/");
+    expect(within(gofreely).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely-iida.com/?from=dearlife");
     expect(within(gofreely).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("target", "_blank");
     expect(sheet).toHaveTextContent("出典：GTFSデータリポジトリ「南信州のバス」");
     expect(within(sheet).getByRole("link", { name: /バスと電車を確かめる/ })).toHaveAttribute(

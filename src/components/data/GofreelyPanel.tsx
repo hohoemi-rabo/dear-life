@@ -2,11 +2,11 @@ import { useId } from "react";
 import { PixelIcon } from "@/components/pixel/PixelIcon";
 import { buttonClassName } from "@/components/ui/Button";
 import { propSrc, propSrcSet } from "@/lib/illust/assets";
-import { GOFREELY_URL } from "@/lib/site";
+import { GOFREELY_LINK_URL, GOFREELY_PRINT_URL } from "@/lib/site";
 
 // 「家からの行き方は GoFreely で」の枠（036。2026-11-11 まさゆきさん：GoFreely は強みなので、なるべく目立つように）。
 // DearLife は地区全体の様子（地区のバス停のうち乗りかえなしで行けるのはいくつか）まで。家の近くのバス停や駅からの便・乗り換えは
-// GoFreely で調べてもらう（要件 1.1）。GoFreely の今の版（2026-11-11 の実装仕様書）は URL の値を読まないので、トップを開くだけ。
+// GoFreely で調べてもらう（要件 1.1）。GoFreely の今の版（2026-11-11 の実装仕様書）は URL の行き先などの値を読まないので、目印だけを付けてトップを開く（065）。
 // できることの文は、その仕様書の「できること」に合わせる（評価の言葉は使わない）。
 // 下見プランのバス、くらしの冬のバス、カルテの交通の「冬のおでかけ」で使う
 export function GofreelyPanel({ className = "" }: { className?: string }) {
@@ -24,7 +24,7 @@ export function GofreelyPanel({ className = "" }: { className?: string }) {
         家の近くのバス停や駅から、病院や買い物先への行きと帰りの便を調べて、おでかけプランにできます。乗り換えや、現地で過ごせる時間も分かります。
       </p>
       <a
-        href={GOFREELY_URL}
+        href={GOFREELY_LINK_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={buttonClassName("primary", "w-full text-lg md:py-3 print:hidden")}
@@ -34,7 +34,7 @@ export function GofreelyPanel({ className = "" }: { className?: string }) {
         <span aria-hidden="true">↗</span>
       </a>
       {/* 紙ではボタンを押せないので、アドレスを文字で出す */}
-      <p className="hidden text-sm print:block">GoFreely：{GOFREELY_URL}</p>
+      <p className="hidden text-sm print:block">GoFreely：{GOFREELY_PRINT_URL}</p>
     </section>
   );
 }
@@ -63,7 +63,7 @@ export function GofreelyHomePanel({ className = "" }: { className?: string }) {
         </h3>
         <p className="text-sm md:text-base">候補の家の近くにあるバス停や駅から、行き・帰りの便を調べられます。</p>
         <a
-          href={GOFREELY_URL}
+          href={GOFREELY_LINK_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={buttonClassName("primary", "w-full text-base md:text-lg print:hidden")}
@@ -73,7 +73,7 @@ export function GofreelyHomePanel({ className = "" }: { className?: string }) {
           <span aria-hidden="true">↗</span>
         </a>
         {/* 紙ではボタンを押せないので、アドレスを文字で出す */}
-        <p className="hidden text-sm print:block">GoFreely：{GOFREELY_URL}</p>
+        <p className="hidden text-sm print:block">GoFreely：{GOFREELY_PRINT_URL}</p>
       </div>
     </section>
   );

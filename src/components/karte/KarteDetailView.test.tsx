@@ -195,7 +195,7 @@ describe("KarteDetailView：住まい以外（住まいと同じ形：大きい�
     expect(figure()).toHaveTextContent("鼎から乗り換えなしで行ける施設");
     // そばにバス停がない店と、直通のない行き先は数えない（5か所のうち3か所）
     expect(figure()).toHaveTextContent("3か所");
-    expect(within(figure()).getByRole("link", { name: /家の近くから調べる/ })).toHaveAttribute("href", "https://gofreely.rabo-hohoemi.workers.dev/");
+    expect(within(figure()).getByRole("link", { name: /家の近くから調べる/ })).toHaveAttribute("href", "https://gofreely-iida.com/?from=dearlife");
     const row = (name: string) => within(main).getByText(name).closest("li") as HTMLElement;
     expect(row("飯田市役所")).toHaveTextContent("4〜14本／日");
     expect(row("飯田市役所")).toHaveTextContent("25か所中18か所");
@@ -245,7 +245,7 @@ describe("KarteDetailView：住まい以外（住まいと同じ形：大きい�
     expect(main).toHaveTextContent("鼎のバス停25か所すべてから、飯田駅へ乗りかえなしで行けるバスがあります。");
     expect(main).toHaveTextContent("2027年1月16日（土）の時刻表で数えました");
     expect(main).not.toHaveTextContent("鼎公民館前");
-    expect(within(main).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely.rabo-hohoemi.workers.dev/");
+    expect(within(main).getByRole("link", { name: /GoFreely で行き方を調べる/ })).toHaveAttribute("href", "https://gofreely-iida.com/?from=dearlife");
     expect(within(basis()).getByRole("row", { name: /出典/ })).toHaveTextContent("GTFSデータリポジトリ「南信州のバス」");
   });
 
