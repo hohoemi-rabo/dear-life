@@ -21,4 +21,4 @@ GoFreely のアドレスが `https://gofreely-iida.com` に変わったので、
 
 - [×] リンクとテストを直す（Claude）
 - [×] 手元の本番ビルドで、リンク3か所と印刷のアドレスを確かめる。押すと GoFreely に「DearLife から来た方へ」と出た（Claude）
-- [ ] 公開し、本番で確かめる（Claude）
+- [×] 公開し、本番（独自ドメインと workers.dev の両方）で確かめる（Claude。2026-12-28）
